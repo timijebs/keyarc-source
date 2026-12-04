@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Brand accent as RGB channels. Change these lines to re-colour the app.
+   Reddish violet: reads as "brand", not "error" (red is kept for key clashes and warnings),
+   and sits apart from the rainbow Camelot key colours. */
+/* Camelot wheel colours. Plain :root variables (not @theme) because they are only
+   used from inline styles, and Tailwind drops theme variables no class uses. */
+:root {
+  --color-camelot-1: #00EBA9;
+  --color-camelot-2: #62E762;
+  --color-camelot-3: #B3F50F;
+  --color-camelot-4: #F1E900;
+  --color-camelot-5: #FFBD57;
+  --color-camelot-6: #FF7B7B;
+  --color-camelot-7: #FF66A1;
+  --color-camelot-8: #E964D3;
+  --color-camelot-9: #A18DFA;
+  --color-camelot-10: #72ABF7;
+  --color-camelot-11: #5BD6E1;
+  --color-camelot-12: #0CDED1;
+  --accent-rgb: 203 112 210;        /* #cb70d2: text, rings, highlights */
+  --accent-hover-rgb: 221 141 226;   /* #dd8de2 */
+  --accent-deep-rgb: 153 59 160;     /* #993ba0: filled buttons (white text passes AA) */
+}
+
+@theme {
+  /* Core Tokens. The accent is defined once as RGB channels (--accent-rgb in
+     :root below) so glows and tints can use rgb(var(--accent-rgb)/alpha). */
+  --color-brand-accent: rgb(var(--accent-rgb));
+  --color-brand-accent-hover: rgb(var(--accent-hover-rgb));
+  --color-brand-accent-dim: rgb(var(--accent-rgb)/0.15);
+  --color-brand-accent-deep: rgb(var(--accent-deep-rgb));
+
+  /* Soft charcoal neutral scale ("ink"), lightest number = lightest colour.
+     Replaces the old pure-black #000-#ccc greys: a slightly lifted, cool
+     charcoal is much easier on the eyes than black with bright white text. */
+  --color-ink-0: #0f1115;
+  --color-ink-50: #121419;
+  --color-ink-100: #16191f;
+  --color-ink-150: #1b1e25;
+  --color-ink-200: #20242c;
+  --color-ink-300: #292e37;
+  --color-ink-400: #343a45;
+  --color-ink-500: #474e5b;
+  --color-ink-600: #69707d;
+  --color-ink-700: #8b919c;
+  --color-ink-800: #a9aeb7;
+  --color-ink-850: #c4c8cf;
+  --color-ink-900: #dcdfe4;
+
+  /* Hardware theme aliases */
+  --color-hw-bg: var(--color-ink-0);
+  --color-hw-panel: var(--color-ink-50);
+  --color-hw-panel-alt: var(--color-ink-100);
+  --color-hw-border: var(--color-ink-200);
+  --color-hw-border-light: var(--color-ink-400);
+  --color-hw-text: var(--color-ink-900);
+  --color-hw-text-dim: var(--color-ink-700);
+
+
+  /* System fallbacks cover scripts the web fonts lack (CJK, Arabic, Thai, Devanagari...) */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, 'Segoe UI', 'Noto Sans', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', system-ui, 'Segoe UI', 'Noto Sans', sans-serif;
+  --font-mono: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', system-ui, 'Segoe UI', 'Noto Sans', sans-serif; /* Tabular figures */
+}
+
+@layer base {
+  body {
+    @apply bg-hw-bg text-hw-text antialiased selection:bg-brand-accent/30 selection:text-white;
+    overflow: hidden;
+  }
+  /* The app lays itself out at full height; let pages that are taller scroll inside. */
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer utilities {
+  /* Calm, flat controls: one border, a soft hover, no fake hardware shadows. */
+  .hw-button {
+    @apply relative inline-flex items-center justify-center gap-2 bg-ink-150 border border-ink-300 text-ink-900 font-sans font-semibold text-[13px] rounded-lg transition-colors;
+  }
+  .hw-button:hover {
+    @apply bg-ink-200 border-ink-400 text-white;
+  }
+  .hw-button:active {
+    @apply bg-ink-150 scale-[0.98];
+  }
+  .hw-button:focus-visible, .btn-primary:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-accent;
+  }
+
+  /* The one loud button on screen */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-lg font-sans font-semibold text-[14px] text-white transition-all;
+    background: rgb(var(--accent-deep-rgb));
+    box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 1px 2px rgba(0,0,0,0.4), 0 4px 14px rgb(var(--accent-deep-rgb) / 0.22);
+  }
+  .btn-primary:hover { background: rgb(var(--accent-deep-rgb) / 0.88); box-shadow: 0 1px 0 rgba(255,255,255,0.16) inset, 0 1px 2px rgba(0,0,0,0.4), 0 6px 18px rgb(var(--accent-deep-rgb) / 0.32); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
+
+  .hw-input {
+    @apply bg-ink-0 border border-ink-300 hover:border-ink-400 focus:border-brand-accent text-white text-sm font-sans rounded-lg px-3 py-2.5 outline-none transition-colors placeholder:text-ink-600;
+  }
+  .hw-input:focus { box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.18); }
+
+  /* Small uppercase label used sparingly for section names */
+  .eyebrow {
+    @apply text-[11px] font-sans font-semibold uppercase tracking-[0.12em] text-ink-700;
+  }
+
+  .card {
+    @apply bg-ink-100 border border-ink-300 rounded-xl;
+  }
+
+  /* Transition badge in the set table */
+  .move-badge {
+    @apply inline-flex items-center justify-center px-1.5 h-6 rounded-md border font-display font-bold text-[11px] min-w-[34px];
+  }
+
+  .hw-scrollbar::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  .hw-scrollbar::-webkit-scrollbar-track {
+    @apply bg-ink-50 border-l border-ink-150;
+  }
+  .hw-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-ink-300 border-2 border-ink-50 rounded-full hover:bg-ink-400;
+  }
+
+  @keyframes modal-pop {
+    0% { transform: scale(0.95) translateY(10px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  @keyframes icon-pop {
+    0% { transform: scale(0.5); opacity: 0; filter: blur(4px); }
+    50% { transform: scale(1.1); filter: blur(0px); }
+    100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+  }
+  .animate-modal-pop { animation: modal-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .animate-icon-pop { animation: icon-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both; }
+}
+
+/* Translated copy with inline emphasis (menu paths, button names) */
+.rich b {
+  color: #fff;
+  font-weight: 700;
+  /* Isolate bold runs (often English menu paths like "File > Export") so
+     their direction comes from their own text inside right-to-left sentences. */
+  unicode-bidi: plaintext;
+}
+
+/* Wide caps tracking is a Latin/Cyrillic look: it breaks connected scripts
+   (Arabic letters stop joining), splits Devanagari/Thai clusters and makes CJK
+   labels sprawl, so those languages use normal spacing. */
+:lang(ar) *, :lang(fa) *, :lang(ur) *, :lang(hi) *, :lang(th) *,
+:lang(ja) *, :lang(ko) *, :lang(zh) * {
+  letter-spacing: normal !important;
+}
