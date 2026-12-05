@@ -3,6 +3,7 @@ import {
   getHarmonicRelationship,
   sequenceTracks,
   calculateEnergyCurve,
+  sortAlternatives,
   type SequencingOptions,
 } from './sequencer';
 import type { Track } from './types';
@@ -160,6 +161,24 @@ describe('sequenceTracks', () => {
     const tracks = keys.map((k, i) => track(i + 1, k, 120 + (i % 3)));
     expect(sequenceTracks(tracks, safePure).sequences.length).toBeLessThanOrEqual(3);
     expect(sequenceTracks(tracks, { ...safePure, strategy: 'forced' }).sequences).toHaveLength(1);
+  });
+});
+
+describe('sortAlternatives', () => {
+  it('reports what Energy boost and Every track would keep', () => {
+    // 5A -> 7A -> 9A only chains with +2 jumps; 2B clashes with everything here.
+    const tracks = [track(1, '5A', 124), track(2, '7A', 125), track(3, '9A', 126), track(4, '2B', 127)];
+    const opts = { bpmTolerancePercent: 6, mode: 'safe' as const, strategy: 'pure' as const };
+    expect(Math.max(...sequenceTracks(tracks, opts).sequences.map(s => s.length))).toBe(1);
+    const alt = sortAlternatives(tracks, opts);
+    expect(alt.boost).toBe(3);
+    expect(alt.every.kept).toBe(4);
+    expect(alt.every.clashes).toBeGreaterThanOrEqual(1);
+  });
+
+  it('skips the Energy boost offer when it is already on', () => {
+    const tracks = [track(1, '5A', 124), track(2, '7A', 125)];
+    expect(sortAlternatives(tracks, { bpmTolerancePercent: 6, mode: 'club', strategy: 'pure' }).boost).toBeUndefined();
   });
 });
 

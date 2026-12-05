@@ -40,6 +40,8 @@ export type SetPlan = {
   durationMin: number;
   /** True when the prompt didn't mention a length and the default was used. */
   defaultDuration: boolean;
+  /** False when nothing in the prompt was recognised (no length, genre, BPM or energy word). */
+  understood?: boolean;
   phases: SetPhase[];
 };
 
@@ -222,7 +224,9 @@ export function parsePrompt(prompt: string, libraryGenres: string[] = []): SetPl
   const durationMin = clamp(Math.round(total ?? (phaseMinutes > 0 && phases.every(p => p.minutes) ? phaseMinutes : DEFAULT_SET_MINUTES)), 10, 600);
   const defaultDuration = total === undefined && !(phaseMinutes > 0 && phases.every(p => p.minutes));
 
-  return { durationMin, defaultDuration, phases };
+  const understood = total !== undefined || raw.some(r => r.hasContent || r.minutes !== undefined);
+
+  return { durationMin, defaultDuration, understood, phases };
 }
 
 function firstDiff(a: string, b: string): number {

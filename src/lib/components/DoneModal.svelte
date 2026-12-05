@@ -12,6 +12,7 @@
   import SupporterWall from './SupporterWall.svelte';
   import { SUPPORT_URL, type Supporter } from '../supporters';
   import type { SaveMethod } from '../saveFile';
+  import { FEEDBACK_URL } from '../links';
 
   export let fileName = '';
   export let method: SaveMethod = 'download';
@@ -86,6 +87,10 @@
 
     <div class="relative px-6 pt-4 pb-5">
       <button type="button" class="btn-primary w-full h-11" on:click={onClose}>{$t('common.done')}</button>
+      <p class="mt-2.5 text-center text-[12px] text-ink-600">
+        {$t('done.problem')}
+        <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" class="ms-1 text-ink-700 hover:text-white underline underline-offset-2 decoration-ink-500" title={$t('common.reportHint')}>{$t('common.report')} ↗</a>
+      </p>
     </div>
 
     {#if fullAsk}

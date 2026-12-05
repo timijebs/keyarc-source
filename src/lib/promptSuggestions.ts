@@ -46,6 +46,9 @@ type GenreStat = { id: string; spoken: string; count: number; bpms: number[]; me
 
 const median = (sorted: number[]) => sorted[Math.floor(sorted.length / 2)];
 
+/** Two genres only make a "warm-up into" idea if their median BPMs are this close (share of the lower one). */
+const PAIR_BPM_GAP = 0.15;
+
 /** "60" -> "1 hour", "90" -> "90 min", "120" -> "2 hours". */
 export function spokenLength(min: number): string {
   if (min === 60) return '1 hour';
@@ -157,9 +160,12 @@ export function suggestPrompts(tracks: Track[], libraryTags: string[], max = 3):
       if (topLen !== null) add(`${spokenLength(topLen)} ${top.spoken}`, [[top.id]]);
     }
 
-    // 2. A journey from the calmer genre to the harder one
-    if (genres.length >= 2) {
-      const [a, b] = [genres[0], genres[1]].sort((x, y) => x.median - y.median || x.energy - y.energy);
+    // 2. A journey from the calmer genre to the harder one. Only pair genres a DJ could
+    //    actually mix between: median BPMs within about 15% (afro house at 122 into
+    //    drum & bass at 174 is not a warm-up, it's a different night).
+    const partner = genres.slice(1).find(g => Math.abs(g.median - top.median) <= Math.min(g.median, top.median) * PAIR_BPM_GAP);
+    if (partner) {
+      const [a, b] = [top, partner].sort((x, y) => x.median - y.median || x.energy - y.energy);
       const len = lengthFor([...a.tracks, ...b.tracks], 90);
       if (len !== null) add(`${spokenLength(len)} ${a.spoken} warm-up into ${b.spoken}`, [[a.id], [b.id]]);
     } else {

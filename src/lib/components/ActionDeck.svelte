@@ -4,9 +4,12 @@
   // of two competing ones.) The prompt is read as you type so you see what KeyArc
   // understood before you press anything; the build itself runs in the worker.
   //
-  // Whole big library selected (preferBuild): sorting tens of thousands of tracks takes
-  // a minute and gives a useless 500-track list, so the button always builds. An empty
-  // box builds the first idea (shown as the placeholder) instead of sorting.
+  // Big selection (preferBuild, over 1,000 tracks): sorting takes long and gives a
+  // capped 500-track list, so the button always builds. An empty box builds the first
+  // idea (shown as the placeholder) instead of sorting.
+  //
+  // Text with nothing KeyArc recognises ("asdf") doesn't build a random hour: the
+  // button waits and the second line says what to type.
   import { t } from '../i18n';
   import Tooltip from './Tooltip.svelte';
   import { parsePrompt, type SetPlan, type BuildResult, type PhaseRole } from '../setBuilder';
@@ -49,9 +52,14 @@
   }
 
   $: plan = prompt.trim() ? parsePrompt(prompt, genres) : null;
+  $: unclear = !!plan && plan.understood === false;
 
   function go() {
     if (busy) return;
+    if (unclear) {
+      inputEl?.focus();
+      return;
+    }
     if (plan) {
       onBuild({ prompt: prompt.trim(), plan, scope });
     } else if (preferBuild) {
@@ -125,7 +133,7 @@
     {/if}
   </div>
 
-  <button type="submit" class="btn-primary h-11 px-5 whitespace-nowrap min-w-[150px]" disabled={busy} title={preferBuild && !plan ? $t('deck.bigLibrary', { count: trackCount.toLocaleString() }) : undefined}>
+  <button type="submit" class="btn-primary h-11 px-5 whitespace-nowrap min-w-[150px]" disabled={busy || unclear} title={preferBuild && !plan ? $t('deck.bigLibrary', { count: trackCount.toLocaleString() }) : undefined}>
     {#if busy}
       <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
     {:else if building}
@@ -145,7 +153,9 @@
 
 <!-- Second line: examples, or what KeyArc understood -->
 <div class="basis-full flex items-center gap-2 flex-wrap min-h-[26px] text-[12px]">
-  {#if plan}
+  {#if plan && unclear}
+    <span class="text-amber-300/90" role="status">{$t('deck.unclear')}</span>
+  {:else if plan}
     <span class="text-ink-600">{$t('builder.understood')}</span>
     <span class="font-mono font-semibold text-white">{$t('builder.minutes', { count: plan.durationMin })}</span>
     {#each plan.phases as ph, i}

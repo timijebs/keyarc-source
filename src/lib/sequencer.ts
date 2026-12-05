@@ -307,6 +307,36 @@ export function sequenceTracks(tracks: Track[], options: SequencingOptions): Seq
   return { sequences: topDistinct, wasCapped: finalWasCapped };
 }
 
+export type SortAlternatives = {
+  /** Length of the first setlist with Energy boost (+2/+7 allowed), when the current mode is Smooth. */
+  boost?: number;
+  /** Every track: how many tracks it keeps, and how many neighbours clash in key in the current mode. */
+  every: { kept: number; clashes: number };
+};
+
+/**
+ * What the other settings would keep, for a Best matches sort that left a lot out.
+ * Shown as one-click offers ("Keep 114 with Energy boost") instead of leaving the DJ
+ * to discover the Options panel. Same engine, same tolerance, nothing new.
+ */
+export function sortAlternatives(tracks: Track[], options: SequencingOptions): SortAlternatives {
+  const byId = new Map(tracks.map(t => [t.trackId, t]));
+  const out: SortAlternatives = { every: { kept: 0, clashes: 0 } };
+  if (options.mode === 'safe') {
+    const club = sequenceTracks(tracks, { ...options, mode: 'club', strategy: 'pure' });
+    out.boost = club.sequences[0]?.length ?? 0;
+  }
+  const every = sequenceTracks(tracks, { ...options, strategy: 'forced' }).sequences[0] ?? [];
+  let clashes = 0;
+  for (let i = 1; i < every.length; i++) {
+    const a = byId.get(every[i - 1])?.camelotKey;
+    const b = byId.get(every[i])?.camelotKey;
+    if (a && b && !isCompatible(a, b, options.mode)) clashes++;
+  }
+  out.every = { kept: every.length, clashes };
+  return out;
+}
+
 /**
  * 12.2 Mini energy curve. Energy starts at 50 and accumulates BPM changes
  * (1 BPM = 1 point) plus bonuses for +2 / +7 key boosts, then is normalised to 0-100.

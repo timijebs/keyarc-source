@@ -23,7 +23,8 @@
   import './app.css';
   import type { Track, ParseResult, Playlist } from './lib/types';
   import { exportRekordboxXml } from './lib/exporter';
-  import { calculateEnergyCurve } from './lib/sequencer';
+  import { calculateEnergyCurve, type SortAlternatives } from './lib/sequencer';
+  import { FEEDBACK_URL } from './lib/links';
   import { getTransitionInsight } from './lib/transitions';
   import { libraryGenres, playedSeconds, type SetPlan, type BuildResult } from './lib/setBuilder';
   import { suggestPrompts } from './lib/promptSuggestions';
@@ -39,6 +40,11 @@
   let isLoading = false;
   let isSequencing = false;
   let showCappedWarning = false;
+  // Errors show in a toast with a "Report a problem" link instead of a browser alert
+  let notice: string | null = null;
+  function showError(text: string) {
+    notice = text;
+  }
   let showOnboarding = false;
   let showImport = false;
   let showSuccessModal = false;
@@ -69,13 +75,17 @@
   let deckPrompt = '';
   // The sorted setlists from before a prompt-built set, so "Back to sorted playlist" is instant
   let sortedSnapshot: { key: string; sequences: number[][]; active: number } | null = null;
+  // What Energy boost / Every track would keep, for a Best matches sort that left a lot out
+  let sortReqId = 0;
+  let lastSort: { tracks: Track[]; options: object; key: string } | null = null;
+  let alternatives: (SortAlternatives & { reqId: number }) | null = null;
   $: allGenres = libraryGenres(allTracks);
   // Example prompts made from what's selected, so they fit the person's own music
   $: promptIdeas = suggestPrompts(sourceTracks, allGenres);
   // A whole big library is too much to sort into one set (about a minute, then a 500-track list),
   // so the main button builds a set there instead
   const BIG_LIBRARY = 1000;
-  $: preferBuild = selectedPlaylistIds.includes('all') && allTracks.length > BIG_LIBRARY;
+  $: preferBuild = sourceTracks.length > BIG_LIBRARY;
   $: ideasLabel = selectedPlaylistIds.includes('all') ? $t('deck.ideasLibrary')
     : selectedPlaylistIds.length > 1 ? $t('deck.ideasPlaylists') : $t('deck.ideasPlaylist');
 
@@ -206,6 +216,12 @@
 
     if (type === 'PARSE_SUCCESS') {
       const result = payload as ParseResult;
+      if (!result.tracks?.length) {
+        // Parsed, but nothing to work with: say so instead of staying on the landing page
+        showError($t('errors.noTracks'));
+        isLoading = false;
+        return;
+      }
       allTracks = result.tracks;
       playlists = result.playlists || [];
       // Start on the first playlist that has tracks, else the whole library
@@ -213,13 +229,21 @@
       selectedPlaylistIds = first ? [first.id] : ['all'];
       isLoading = false;
     } else if (type === 'PARSE_ERROR') {
-      alert(parseErrorMessage(String(payload)));
+      showError(parseErrorMessage(String(payload)));
       isLoading = false;
     } else if (type === 'SEQUENCE_SUCCESS') {
       const { sequences, wasCapped } = payload;
       proposedSequences = sequences;
       activeSequenceIndex = 0;
       isSequencing = false;
+      // Left a lot out? Ask the worker what the other settings would keep (shown as offers).
+      if (lastSort && (lastSort.options as { strategy?: string }).strategy === 'pure') {
+        const total = lastSort.tracks.length;
+        const kept = sequences[0]?.length ?? 0;
+        if (total > 0 && total - kept > total * 0.2) {
+          worker.postMessage({ type: 'ALTERNATIVES', payload: { tracks: lastSort.tracks, options: lastSort.options, reqId: sortReqId } });
+        }
+      }
       if (wasCapped) {
         showCappedWarning = true;
         setTimeout(() => { showCappedWarning = false; }, 6000);
@@ -232,17 +256,22 @@
         proposedSequences = [res.trackIds];
         activeSequenceIndex = 0;
       }
+    } else if (type === 'ALTERNATIVES_SUCCESS') {
+      if (payload.reqId === sortReqId) alternatives = payload;
     } else if (type === 'BUILD_SET_ERROR') {
-      alert($t('errors.sequence', { detail: String(payload) }));
+      showError($t('errors.sequence', { detail: String(payload) }));
       isBuilding = false;
     } else if (type === 'SEQUENCE_ERROR') {
-      alert($t('errors.sequence', { detail: String(payload) }));
+      showError($t('errors.sequence', { detail: String(payload) }));
       isSequencing = false;
     }
   }
 
   function loadFile(file: File) {
     isLoading = true;
+    notice = null;
+    alternatives = null;
+    lastSort = null;
     allTracks = [];
     playlists = [];
     proposedSequences = [];
@@ -269,7 +298,7 @@
     if (allTracks.length === 0) return;
     const targetTracks = sourceTracks;
     if (targetTracks.length === 0) {
-      alert($t('errors.emptyPlaylist'));
+      showError($t('errors.emptyPlaylist'));
       return;
     }
 
@@ -277,17 +306,16 @@
     buildResult = null;
     customExportName = null;
     lastBuildReq = null;
-    worker.postMessage({
-      type: 'SEQUENCE',
-      payload: {
-        tracks: targetTracks,
-        options: {
-          bpmTolerancePercent: Number(sequencingTolerance) || 0,
-          mode: sequencingMode,
-          strategy: sequencingStrategy
-        }
-      }
-    });
+    notice = null;
+    alternatives = null;
+    sortReqId++;
+    const options = {
+      bpmTolerancePercent: Number(sequencingTolerance) || 0,
+      mode: sequencingMode,
+      strategy: sequencingStrategy
+    };
+    lastSort = { tracks: targetTracks, options, key: currentPresetKey };
+    worker.postMessage({ type: 'SEQUENCE', payload: { tracks: targetTracks, options } });
   }
 
   function handleBuildSet(req: { prompt: string; plan: SetPlan; scope: 'library' | 'selection'; seed?: number }) {
@@ -390,7 +418,7 @@
       hasExported = true;
       showSuccessModal = true;
     } catch (err: any) {
-      alert($t('errors.export', { detail: err?.message ?? String(err) }));
+      showError($t('errors.export', { detail: err?.message ?? String(err) }));
     } finally {
       isSaving = false;
     }
@@ -448,6 +476,35 @@
     proposedSequences = [...proposedSequences];
   }
 
+  // One-click offers when Best matches left a lot out ("Keep 114 with Energy boost")
+  $: offers = (() => {
+    if (!alternatives || alternatives.reqId !== sortReqId || !lastSort || lastSort.key !== currentPresetKey) return null;
+    if (lastBuildReq || sequenceIds.length === 0) return null;
+    const total = sourceTracks.length;
+    const kept = sequenceIds.length;
+    if (total - kept <= total * 0.2) return null;
+    const boost = alternatives.boost !== undefined && alternatives.boost >= kept + Math.max(3, total * 0.05) ? alternatives.boost : null;
+    const every = alternatives.every.kept > kept ? alternatives.every : null;
+    return boost || every ? { leftOut: total - kept, boost, every } : null;
+  })();
+
+  function useAlternative(kind: 'boost' | 'every') {
+    if (kind === 'boost') sequencingMode = 'club';
+    else sequencingStrategy = 'forced';
+    savePreset();
+    handleGenerateSequence();
+  }
+
+  // What tells the setlists apart: where each one starts (key and BPM). Their BPM ranges
+  // overlap almost completely, so the start is the part that actually differs.
+  $: setlistInfo = proposedSequences.map(seq => {
+    const tracks = seq.map(id => trackById.get(id)).filter(Boolean) as Track[];
+    const first = tracks.find(t => t.camelotKey && t.bpm > 0) ?? tracks[0];
+    return { key: first?.camelotKey ?? '--', bpm: first && first.bpm > 0 ? Math.round(first.bpm) : '--' };
+  });
+
+  let saveButton: HTMLButtonElement;
+
   function showLeftOut() {
     leftOutOpen = true;
     requestAnimationFrame(() => leftOutEl?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -496,8 +553,15 @@
 </script>
 
 <svelte:window on:keydown={(e) => {
+  // Ctrl/Cmd+S saves the set (same as the main save button)
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's' && proposedSequences.length > 0 && allTracks.length > 0) {
+    e.preventDefault();
+    if (!showSuccessModal) handleExport(proposedSequences.length > 1);
+    return;
+  }
   if (e.key !== 'Escape') return;
-  if (showSupportModal) showSupportModal = false;
+  if (notice) notice = null;
+  else if (showSupportModal) showSupportModal = false;
   else if (showSuccessModal) showSuccessModal = false;
   else if (showImport) showImport = false;
   else if (showOnboarding) showOnboarding = false;
@@ -653,6 +717,7 @@
               {#each proposedSequences as seq, i}
                 <button type="button" role="tab" aria-selected={activeSequenceIndex === i} class="px-3 h-7 rounded-md text-[12px] font-semibold whitespace-nowrap {activeSequenceIndex === i ? 'bg-ink-300 text-white' : 'text-ink-700 hover:text-white'}" on:click={() => activeSequenceIndex = i}>
                   {$t('preview.setlist', { n: i + 1 })} <span class="font-mono text-ink-600 ms-1">{seq.length}</span>
+                  {#if setlistInfo[i]}<span class="hidden xl:inline font-mono text-[11px] font-normal text-ink-600 ms-1.5" title={$t('preview.setlistHint', setlistInfo[i])} dir="ltr">{setlistInfo[i].key} · {setlistInfo[i].bpm}</span>{/if}
                 </button>
               {/each}
             </div>
@@ -692,6 +757,25 @@
             </button>
           </div>
         </div>
+
+        {#if offers}
+          <!-- Best matches left a lot out: show what the other settings would keep, one click each -->
+          <div class="flex-shrink-0 px-4 lg:px-6 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-amber-500/25 bg-amber-500/[0.06]" role="region" aria-label={$t('alt.lead', { count: offers.leftOut })}>
+            <p class="text-[13px] text-amber-100/90 flex items-center gap-1.5 min-w-0">
+              <span class="text-amber-300" aria-hidden="true">⚠</span>
+              {$t('alt.lead', { count: offers.leftOut })}
+              <Tooltip text={$t('alt.hint')} position="bottom" />
+            </p>
+            <div class="flex flex-wrap items-center gap-2 ms-auto">
+              {#if offers.boost}
+                <button type="button" class="hw-button h-9 px-3 border-brand-accent/50 hover:border-brand-accent" disabled={isSequencing} on:click={() => useAlternative('boost')}>{$t('alt.boost', { count: offers.boost })}</button>
+              {/if}
+              {#if offers.every}
+                <button type="button" class="hw-button h-9 px-3" disabled={isSequencing} on:click={() => useAlternative('every')}>{$t('alt.every', { count: offers.every.kept, clashes: offers.every.clashes })}</button>
+              {/if}
+            </div>
+          </div>
+        {/if}
 
         <!-- 12.2 Mini energy curve -->
         {#if energyScores.length > 1}
@@ -753,6 +837,8 @@
             <div></div>
           </div>
 
+          <!-- Keyboard users skip the rows (two stops each) and go straight to saving -->
+          <button type="button" class="sr-only focus:not-sr-only focus:!absolute focus:top-10 focus:start-4 focus:z-30 focus:inline-flex focus:items-center focus:h-9 focus:px-3 focus:rounded-lg focus:border focus:border-brand-accent focus:bg-ink-150 focus:text-[13px] focus:font-semibold focus:text-white" on:click={() => saveButton?.focus()}>{$t('table.skipToSave')}</button>
           <div class="flex-1 overflow-y-auto overflow-x-hidden hw-scrollbar bg-ink-0" role="list">
             {#each previewTracks as track, i (track.trackId)}
               {@const insight = transitions[i]}
@@ -881,12 +967,12 @@
             {/if}
             {#if proposedSequences.length > 1}
               <button type="button" class="hw-button h-11 px-4" title={$t('help.export')} disabled={isSaving} on:click={() => handleExport(false)}>{$t('export.active')}</button>
-              <button type="button" class="btn-primary h-11 px-5" disabled={isSaving} on:click={() => handleExport(true)}>
+              <button type="button" bind:this={saveButton} class="btn-primary h-11 px-5" title={$t('export.shortcut')} disabled={isSaving} on:click={() => handleExport(true)}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 {$t('export.all', { count: proposedSequences.length })}
               </button>
             {:else}
-              <button type="button" class="btn-primary h-11 px-6" title={$t('help.export')} disabled={isSaving} on:click={() => handleExport(false)}>
+              <button type="button" bind:this={saveButton} class="btn-primary h-11 px-6" title="{$t('help.export')} {$t('export.shortcut')}" disabled={isSaving} on:click={() => handleExport(false)}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 {$t('export.save')}
               </button>
@@ -903,6 +989,20 @@
   <div class="fixed bottom-20 end-6 z-[99999] card border-amber-500/40 px-4 py-3 flex items-start gap-3 max-w-[340px] shadow-[0_16px_40px_rgba(0,0,0,0.5)]" role="status">
     <span class="text-amber-300" aria-hidden="true">⚠</span>
     <p class="text-[13px] text-ink-850 leading-relaxed">{$t('toast.capped')}</p>
+  </div>
+{/if}
+
+{#if notice}
+  <!-- Errors show here instead of a browser alert, with a way to report them -->
+  <div class="fixed bottom-20 inset-x-0 mx-auto z-[99999] card border-red-500/40 ps-4 pe-2 py-3 flex items-start gap-3 w-[min(480px,calc(100vw-32px))] shadow-[0_16px_40px_rgba(0,0,0,0.5)]" role="alert">
+    <span class="text-red-300 mt-0.5" aria-hidden="true">!</span>
+    <div class="min-w-0 flex-1">
+      <p class="text-[14px] text-ink-900 leading-relaxed">{notice}</p>
+      <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-[12px] text-ink-700 hover:text-white underline underline-offset-2 decoration-ink-500" title={$t('common.reportHint')}>{$t('common.report')} ↗</a>
+    </div>
+    <button type="button" class="flex-shrink-0 w-8 h-8 rounded-md text-ink-600 hover:text-white hover:bg-ink-200 flex items-center justify-center" aria-label={$t('common.close')} on:click={() => notice = null}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
   </div>
 {/if}
 
@@ -925,6 +1025,10 @@
     <p class="mt-4 text-[13px] text-ink-800 leading-relaxed rich">{@html $t('import.again')}</p>
     <p class="mt-2 text-[12px] text-ink-600">{$t('import.note')}</p>
     <button type="button" class="btn-primary w-full h-11 mt-6" on:click={() => showImport = false}>{$t('common.gotIt')}</button>
+    <p class="mt-2.5 text-center text-[12px] text-ink-600">
+      {$t('done.problem')}
+      <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" class="ms-1 text-ink-700 hover:text-white underline underline-offset-2 decoration-ink-500" title={$t('common.reportHint')}>{$t('common.report')} ↗</a>
+    </p>
   {/snippet}
   {@render modalShell($t('import.title'), () => showImport = false, importBody)}
 {/if}

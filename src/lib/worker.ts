@@ -2,7 +2,7 @@ import { XMLParser } from 'fast-xml-parser';
 import { normalizeKey } from './keyNormalization';
 import { parseEnergyTag } from './trackMeta';
 import type { Track, ParseResult, Playlist } from './types';
-import { sequenceTracks, type SequencingOptions } from './sequencer';
+import { sequenceTracks, sortAlternatives, type SequencingOptions } from './sequencer';
 import { buildSet, type SetPlan, type BuildOptions } from './setBuilder';
 
 // Web worker message handling
@@ -25,6 +25,12 @@ self.onmessage = async (e: MessageEvent) => {
     } catch (err: any) {
       self.postMessage({ type: 'SEQUENCE_ERROR', payload: err.message });
     }
+  } else if (type === 'ALTERNATIVES') {
+    // Best-effort extra: what Energy boost / Every track would keep. Failures stay silent.
+    try {
+      const { tracks, options, reqId } = payload as { tracks: Track[]; options: SequencingOptions; reqId: number };
+      self.postMessage({ type: 'ALTERNATIVES_SUCCESS', payload: { reqId, ...sortAlternatives(tracks, options) } });
+    } catch { /* ignore */ }
   } else if (type === 'BUILD_SET') {
     try {
       const { tracks, plan, options } = payload as { tracks: Track[]; plan: SetPlan; options: BuildOptions };

@@ -13,6 +13,16 @@ function tr(key: string | null, bpm: number, genre = '', extra: Partial<Track> =
 }
 
 describe('parsePrompt', () => {
+  it('says when nothing in the prompt was recognised', () => {
+    expect(parsePrompt('asdf').understood).toBe(false);
+    expect(parsePrompt('hello there').understood).toBe(false);
+    expect(parsePrompt('something chill').understood).toBe(true);
+    expect(parsePrompt('90 min').understood).toBe(true);
+    expect(parsePrompt('124-128 bpm').understood).toBe(true);
+    expect(parsePrompt('deep house').understood).toBe(true);
+    expect(parsePrompt('gqom', ['Gqom']).understood).toBe(true);
+  });
+
   it('reads the headline example', () => {
     const p = parsePrompt('90 min, deep house warm-up into peak-time techno');
     expect(p.durationMin).toBe(90);

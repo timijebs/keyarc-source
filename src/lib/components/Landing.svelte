@@ -8,7 +8,7 @@
   import { flip } from 'svelte/animate';
   import { t } from '../i18n';
   import { getHarmonicRelationship, type HarmonicRelationship } from '../sequencer';
-  import { SOURCE_URL } from '../links';
+  import { SOURCE_URL, FEEDBACK_URL } from '../links';
 
   export let isLoading = false;
   export let onFile: (file: File) => void;
@@ -229,7 +229,10 @@
   <footer class="max-w-[1180px] mx-auto px-4 sm:px-8 pb-8">
     <div class="pt-5 border-t border-ink-200 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[12px] text-ink-600">
       <span>{$t('landing.disclaimer')}</span>
-      <button type="button" class="hover:text-white transition-colors" on:click={onSupport}>☕ {$t('success.cta')} · {$t('success.supporterTitle')}</button>
+      <span class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" title={$t('common.reportHint')}>{$t('common.report')} ↗</a>
+        <button type="button" class="hover:text-white transition-colors" on:click={onSupport}>☕ {$t('success.cta')} · {$t('success.supporterTitle')}</button>
+      </span>
     </div>
   </footer>
 </div>

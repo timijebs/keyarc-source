@@ -87,13 +87,14 @@
         {#each filtered as pl (pl.id)}
           {@const s = split(pl.name)}
           {@const on = selectedIds.includes(pl.id)}
-          <div role="option" aria-selected={on} class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-ink-200 {on ? 'bg-ink-150' : ''}">
-            <input type="checkbox" class="w-4 h-4 accent-[rgb(var(--accent-deep-rgb))] cursor-pointer flex-shrink-0" checked={on} title={$t('picker.add')} aria-label={$t('picker.add')} on:change={() => pick(pl.id, true)} />
-            <button type="button" class="flex-1 min-w-0 text-start" on:click={(e) => pick(pl.id, e.ctrlKey || e.metaKey || e.shiftKey)}>
+          {@const empty = pl.trackIds.length === 0}
+          <div role="option" aria-selected={on} aria-disabled={empty} title={empty ? $t('picker.empty') : undefined} class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg {empty ? 'opacity-45' : 'hover:bg-ink-200'} {on ? 'bg-ink-150' : ''}">
+            <input type="checkbox" class="w-4 h-4 accent-[rgb(var(--accent-deep-rgb))] flex-shrink-0 {empty ? 'cursor-not-allowed' : 'cursor-pointer'}" checked={on} disabled={empty && !on} title={$t('picker.add')} aria-label={$t('picker.add')} on:change={() => pick(pl.id, true)} />
+            <button type="button" class="flex-1 min-w-0 text-start disabled:cursor-not-allowed" disabled={empty} on:click={(e) => pick(pl.id, e.ctrlKey || e.metaKey || e.shiftKey)}>
               <span class="block text-[13px] {on ? 'text-white font-semibold' : 'text-ink-900'} truncate" title={pl.name}>{s.leaf}</span>
               {#if s.folder}<span class="block text-[11px] text-ink-600 truncate">{s.folder}</span>{/if}
             </button>
-            <span class="text-[12px] text-ink-600 font-mono">{pl.trackIds.length}</span>
+            <span class="text-[12px] text-ink-600 font-mono">{empty ? $t('picker.empty') : pl.trackIds.length}</span>
           </div>
         {/each}
       </div>

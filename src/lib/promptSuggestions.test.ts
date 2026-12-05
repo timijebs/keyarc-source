@@ -74,6 +74,17 @@ describe('suggestPrompts', () => {
     expect(ideas.join(' | ')).toMatch(/amapiano warm-up into gqom/);
   });
 
+  it('only pairs genres whose BPMs are close enough to mix between', () => {
+    const tracks = [
+      ...many(30, i => 121 + (i % 4), 'Afro House'),
+      ...many(20, i => 172 + (i % 4), 'Drum & Bass'),
+    ];
+    const ideas = suggestPrompts(tracks, libraryGenres(tracks));
+    expect(ideas.length).toBeGreaterThan(0);
+    for (const idea of ideas) expect(idea).not.toMatch(/into drum & bass|drum & bass warm-up into/);
+    expect(ideas.some(i => /afro house warm-up into peak$/.test(i))).toBe(true);
+  });
+
   it('gives nothing for a tiny or keyless selection', () => {
     expect(suggestPrompts([tr(124, 'House'), tr(125, 'House')], ['House'])).toEqual([]);
     const keyless = many(20, () => 124, 'House').map(t => ({ ...t, camelotKey: null }));
