@@ -272,6 +272,8 @@ const ROLE_ENERGY: Record<PhaseRole, [number, number]> = {
 };
 
 const FALLBACK_TRACK_SEC = 6 * 60;
+/** A genre's own BPM window wider than this ratio (top / bottom) gets narrowed to its densest part. */
+const MAX_GENRE_SPREAD = 1.25;
 
 export function playedSeconds(t: Track, share = 0.65): number {
   const full = t.durationSec && t.durationSec > 0 ? t.durationSec : FALLBACK_TRACK_SEC;
@@ -356,6 +358,10 @@ export function buildSet(tracks: Track[], plan: SetPlan, options: BuildOptions):
       const bpms = pool.filter(t => p.genres.some(g => tagMatchesGenre(t.genre, g))).map(t => t.bpm).sort((a, b) => a - b);
       if (bpms.length >= 5) {
         lo = percentile(bpms, 0.1); hi = percentile(bpms, 0.9);
+        // A genre analysed at both half and full tempo (drum & bass at 87 and 174, dubstep at
+        // 70 and 140) or with stray tags would stretch the window across other genres' tempos,
+        // and the set wanders through hip-hop and rock on its way up. Keep to where most sit.
+        if (hi > lo * MAX_GENRE_SPREAD) [lo, hi] = densestWindow(bpms, Math.max(6, percentile(bpms, 0.5) * 0.12));
       } else {
         const ranges = p.genres.map(g => genreById(g)?.bpm).filter(Boolean) as [number, number][];
         if (ranges.length > 0) {

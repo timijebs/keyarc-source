@@ -1015,6 +1015,7 @@
 {#if showOnboarding}
   {#snippet onboardingBody()}
     {@render numberedSteps([{ body: 'onboarding.step1' }, { body: 'onboarding.step2' }, { body: 'onboarding.step3' }])}
+    <p class="rich mt-5 text-[13px] leading-relaxed text-ink-700">{@html $t('onboarding.tipKeys')}</p>
     <button type="button" class="btn-primary w-full h-11 mt-6" on:click={() => showOnboarding = false}>{$t('common.gotIt')}</button>
   {/snippet}
   {@render modalShell($t('onboarding.title'), () => showOnboarding = false, onboardingBody)}

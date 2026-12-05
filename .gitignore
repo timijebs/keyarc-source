@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 *.xml
+
+# benchmark downloads and generated libraries
+bench/data/
+bench/__pycache__/

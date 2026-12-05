@@ -165,6 +165,7 @@
           <span class="rich">{@html $t('landing.exportHint')}</span>
           <button type="button" class="font-semibold text-brand-accent-hover hover:text-white underline underline-offset-4 decoration-brand-accent/40" on:click={onHelp}>{$t('landing.howTo')}</button>
         </p>
+        <p class="rich mt-1.5 text-[13px] text-ink-600">{@html $t('landing.keyTip')}</p>
       </div>
 
       <!-- Spec sheet -->

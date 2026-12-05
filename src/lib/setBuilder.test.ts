@@ -116,6 +116,23 @@ function library(): Track[] {
 }
 
 describe('buildSet', () => {
+  it('stays in a genre tagged at both half and full tempo (drum & bass at 87 and 174)', () => {
+    // The BPMs of the 85 analysed Drum & Bass tracks in the public GiantSteps/Beatport set:
+    // mostly half tempo (85-90), some full tempo (165-175) and a few odd ones in between.
+    const dnbBpms = [80, 80, 84, ...Array(6).fill(85), ...Array(15).fill(86), ...Array(13).fill(87), ...Array(7).fill(88),
+      89, 89, 89, 89, 90, 90, 90, 90, 90, 92, 100, 111, 115, 116, 116, 116, 116, 116, 116, 117, 117, 117, 117, 117, 117,
+      119, 119, 150, 160, 165, 169, 169, ...Array(10).fill(175)];
+    const keys = ['8A', '9A', '8B', '9B', '10A', '7A'];
+    const dnb = dnbBpms.map((bpm, i) => tr(keys[i % 6], bpm, 'Drum & Bass'));
+    // Plenty of other music at the tempos in between
+    const other = Array.from({ length: 300 }, (_, i) => tr(keys[i % 6], 95 + (i % 60), i % 2 ? 'Hip Hop' : 'Album Rock'));
+    const lib = [...dnb, ...other];
+    const res = buildSet(lib, parsePrompt('drum and bass'), { mode: 'safe', bpmTolerancePercent: 4 });
+    const byId = new Map(lib.map(t => [t.trackId, t]));
+    expect(res.trackIds.length).toBeGreaterThan(5);
+    for (const id of res.trackIds) expect(byId.get(id)!.genre).toBe('Drum & Bass');
+  });
+
   it('builds a set that fills the time and moves from deep house to techno', () => {
     const lib = library();
     const plan = parsePrompt('90 min deep house warm-up into peak-time techno');

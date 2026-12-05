@@ -175,6 +175,39 @@ describe('sequenceTracks', () => {
     expect(sequences[0].slice(-2)).toEqual([3, 4]);
   });
 
+  it('slots tracks a greedy walk strands back in where they fit (repair)', () => {
+    // Every greedy walk here dead-ends with tracks left over (the old sort kept 4 of 6).
+    // Repair slots the rest between neighbours they fit, so all 6 are kept with no clash.
+    const tracks = [track(1, '8A', 121), track(2, '5B', 124), track(3, '7A', 125), track(4, '6A', 126), track(5, '5A', 121), track(6, '7A', 127)];
+    const best = sequenceTracks(tracks, { bpmTolerancePercent: 4, mode: 'safe', strategy: 'pure' }).sequences[0];
+    expect(best).toHaveLength(6);
+    const byId = new Map(tracks.map(t => [t.trackId, t]));
+    for (let i = 1; i < best.length; i++) {
+      const a = byId.get(best[i - 1])!;
+      const b = byId.get(best[i])!;
+      expect(isHarmonicStep(a, b, 'safe')).toBe(true);
+      expect(Math.abs(b.bpm - a.bpm) / a.bpm).toBeLessThanOrEqual(0.04);
+    }
+  });
+
+  it('keeps a pinned opening track first even when repair adds tracks', () => {
+    const tracks = [track(1, '8A', 121), track(2, '5B', 124), track(3, '7A', 125), track(4, '6A', 126), track(5, '5A', 121), track(6, '7A', 127)];
+    const best = sequenceTracks(tracks, { bpmTolerancePercent: 4, mode: 'safe', strategy: 'pure', startTrackId: 4 }).sequences[0];
+    expect(best[0]).toBe(4);
+  });
+
+  it('prefers a fitting key over the closest BPM in Every track mode', () => {
+    // Jumping to the closest BPM whatever the key clashed twice here; there is an order
+    // that keeps all 6 with no clash at all.
+    const tracks = [track(1, '8A', 127), track(2, '5A', 121), track(3, '6A', 122), track(4, '7A', 121), track(5, '4A', 128), track(6, '3A', 126)];
+    const seq = sequenceTracks(tracks, { bpmTolerancePercent: 4, mode: 'safe', strategy: 'forced' }).sequences[0];
+    expect(new Set(seq).size).toBe(6);
+    const byId = new Map(tracks.map(t => [t.trackId, t]));
+    let clashes = 0;
+    for (let i = 1; i < seq.length; i++) if (!isHarmonicStep(byId.get(seq[i - 1])!, byId.get(seq[i])!, 'safe')) clashes++;
+    expect(clashes).toBe(0);
+  });
+
   it('returns at most 3 distinct setlists in Pure mode and exactly 1 in Forced mode', () => {
     const keys = ['1A', '2A', '3A', '4A', '5A', '6A', '7A', '8A', '9A', '10A', '11A', '12A'];
     const tracks = keys.map((k, i) => track(i + 1, k, 120 + (i % 3)));
