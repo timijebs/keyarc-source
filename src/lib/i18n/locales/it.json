@@ -1,7 +1,7 @@
 {
   "header.language": "Lingua",
   "header.support": "Offrimi un caffè",
-  "toast.capped": "Setlist limitata a 500 brani per mantenere le prestazioni. Per sequenziare set specifici, scegli playlist più piccole.",
+  "toast.capped": "Setlist limitata a 1000 brani per mantenere le prestazioni. Per sequenziare set specifici, scegli playlist più piccole.",
   "common.close": "Chiudi",
   "common.gotIt": "Ho capito",
   "onboarding.title": "Come esportare da Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Crea un set diverso dalla stessa richiesta",
   "builder.understood": "Capito:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "fino a {count} min",
+  "builder.defaultMinutesHint": "Nessuna durata indicata, quindi il set dura fino a 1 ora. Aggiungine una, come \"90 min\", per cambiarla.",
   "builder.anyGenre": "qualsiasi genere",
   "builder.role.warmup": "warm-up",
   "builder.role.build": "crescita",
@@ -137,7 +139,7 @@
   "picker.search": "Cerca playlist",
   "picker.add": "Aggiungi alla selezione",
   "picker.hint": "Spunta più caselle per combinare le playlist.",
-  "deck.placeholder": "Facoltativo: descrivi un set (meglio in inglese), es. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Facoltativo: descrivi un set (meglio in inglese), es. deep house warm-up into peak-time techno",
   "deck.shortcut": "Premi / per scrivere qui",
   "deck.clear": "Cancella",
   "deck.sort": "Ordina playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Apre una issue pubblica su GitHub. Descrivi cosa è successo, ma non allegare mai il tuo collection.xml.",
   "picker.empty": "Vuota",
   "table.skipToSave": "Vai al salvataggio",
-  "deck.unclear": "Non ho capito. Prova con una durata, un genere o un BPM, come \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Non ho capito. Prova con una durata, un genere o un BPM, come \"house 122-126 bpm\".",
   "export.shortcut": "Scorciatoia: Ctrl+S (⌘S su Mac)",
   "done.problem": "Non ha funzionato in Rekordbox?"
 }

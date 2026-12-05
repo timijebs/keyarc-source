@@ -1,7 +1,7 @@
 {
   "header.language": "Dil",
   "header.support": "Bana bir kahve ısmarla",
-  "toast.capped": "Performansı korumak için setlist 500 parçayla sınırlandı. Belirli setler için daha küçük çalma listeleri seç.",
+  "toast.capped": "Performansı korumak için setlist 1000 parçayla sınırlandı. Belirli setler için daha küçük çalma listeleri seç.",
   "common.close": "Kapat",
   "common.gotIt": "Anladım",
   "onboarding.title": "Rekordbox'tan dışa aktarma",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Aynı istekten farklı bir set kur",
   "builder.understood": "Anlaşılan:",
   "builder.minutes": "{count} dk",
+  "builder.defaultMinutes": "en fazla {count} dk",
+  "builder.defaultMinutesHint": "Süre yazılmadı, bu yüzden set en fazla 1 saat sürer. Değiştirmek için \"90 min\" gibi bir süre ekle.",
   "builder.anyGenre": "herhangi bir tür",
   "builder.role.warmup": "ısınma",
   "builder.role.build": "yükseliş",
@@ -137,7 +139,7 @@
   "picker.search": "Playlist ara",
   "picker.add": "Seçime ekle",
   "picker.hint": "Playlist'leri birleştirmek için birden fazla kutuyu işaretle.",
-  "deck.placeholder": "İsteğe bağlı: bir set tarif et (en iyi İngilizce çalışır), örn. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "İsteğe bağlı: bir set tarif et (en iyi İngilizce çalışır), örn. deep house warm-up into peak-time techno",
   "deck.shortcut": "Buraya yazmak için / tuşuna bas",
   "deck.clear": "Temizle",
   "deck.sort": "Playlist'i sırala",
@@ -217,7 +219,7 @@
   "common.reportHint": "Herkese açık bir GitHub issue'su açar. Ne olduğunu anlat ama collection.xml dosyanı asla ekleme.",
   "picker.empty": "Boş",
   "table.skipToSave": "Kaydetmeye geç",
-  "deck.unclear": "Bunu anlayamadım. Bir süre, tür veya BPM dene, örneğin \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Bunu anlayamadım. Bir süre, tür veya BPM dene, örneğin \"house 122-126 bpm\".",
   "export.shortcut": "Kısayol: Ctrl+S (Mac'te ⌘S)",
   "done.problem": "Rekordbox'ta işe yaramadı mı?"
 }

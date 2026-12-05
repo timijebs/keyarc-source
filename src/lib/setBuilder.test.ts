@@ -153,6 +153,13 @@ describe('buildSet', () => {
     expect(res.short).toBe(true);
   });
 
+  it("doesn't call a set short when no length was typed", () => {
+    const lib = [tr('8A', 120), tr('9A', 121)];
+    const res = buildSet(lib, parsePrompt('house'), { mode: 'safe', bpmTolerancePercent: 5 });
+    expect(res.trackIds.length).toBeGreaterThan(0);
+    expect(res.short).toBe(false);
+  });
+
   it('is deterministic without a seed and varies with one', () => {
     const lib = library();
     const plan = parsePrompt('90 min deep house into techno');

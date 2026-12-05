@@ -1,7 +1,7 @@
 {
   "header.language": "語言",
   "header.support": "請我喝杯咖啡",
-  "toast.capped": "為維持效能,歌單最多 500 首。如需排特定的 set,請選擇較小的播放清單。",
+  "toast.capped": "為維持效能,歌單最多 1000 首。如需排特定的 set,請選擇較小的播放清單。",
   "common.close": "關閉",
   "common.gotIt": "知道了",
   "onboarding.title": "如何從 Rekordbox 匯出",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "用同一描述產生另一套",
   "builder.understood": "已理解：",
   "builder.minutes": "{count} 分鐘",
+  "builder.defaultMinutes": "最多 {count} 分鐘",
+  "builder.defaultMinutesHint": "沒有輸入長度，所以這套最長 1 小時。想改的話，加上長度，例如 \"90 min\"。",
   "builder.anyGenre": "任何曲風",
   "builder.role.warmup": "暖場",
   "builder.role.build": "推進",
@@ -137,7 +139,7 @@
   "picker.search": "搜尋播放清單",
   "picker.add": "加入選取",
   "picker.hint": "勾選多個即可合併播放清單。",
-  "deck.placeholder": "選填：描述一個 Set（英文效果最好），例如 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "選填：描述一個 Set（英文效果最好），例如 deep house warm-up into peak-time techno",
   "deck.shortcut": "按 / 在此輸入",
   "deck.clear": "清除",
   "deck.sort": "排序播放清單",
@@ -217,7 +219,7 @@
   "common.reportHint": "會在 GitHub 上開一個公開 issue。請描述發生了什麼，但千萬不要附上你的 collection.xml。",
   "picker.empty": "空",
   "table.skipToSave": "跳到儲存",
-  "deck.unclear": "看不懂。試試寫長度、曲風或 BPM，例如 \"60 min house 122-126 bpm\"。",
+  "deck.unclear": "看不懂。試試寫長度、曲風或 BPM，例如 \"house 122-126 bpm\"。",
   "export.shortcut": "快捷鍵：Ctrl+S（Mac 上為 ⌘S）",
   "done.problem": "在 Rekordbox 裡沒成功？"
 }

@@ -1,16 +1,17 @@
 // Example prompts made from the tracks the user has selected, so the ideas under the
-// prompt box fit their own music instead of being generic ("1 hour tech house 124-128 bpm"
-// only shows up when the playlist actually has tech house around 124-128 BPM).
+// prompt box fit their own music instead of being generic ("tech house 124-128 bpm" only
+// shows up when the playlist actually has tech house around 124-128 BPM).
 //
 // Rule-based and local like the rest of the set builder: count the Genre tags, find where
-// the BPMs bunch up, and size each idea to the music it would actually use (a "2 hours
-// tech house" idea needs two hours of tech house, not two hours of anything). Every idea is run back
-// through parsePrompt() and dropped if KeyArc wouldn't read it the way it was meant.
+// the BPMs bunch up, and only suggest what those tracks can carry. Ideas leave the length
+// out: that's the DJ's slot, which KeyArc can't guess, so a set runs up to the default hour
+// unless the DJ types one. Every idea is run back through parsePrompt() and dropped if
+// KeyArc wouldn't read it the way it was meant.
 // Prompts stay in English because the prompt reader understands English DJ terms best.
 
 import type { Track } from './types';
 import { genreById, genresOfTag } from './genres';
-import { densestWindow, parsePrompt, playedSeconds } from './setBuilder';
+import { DEFAULT_SET_MINUTES, densestWindow, parsePrompt, playedSeconds } from './setBuilder';
 
 // How each dictionary genre is written in a suggestion: short, and an alias genres.ts knows.
 const SPOKEN: Record<string, string> = {
@@ -49,19 +50,8 @@ const median = (sorted: number[]) => sorted[Math.floor(sorted.length / 2)];
 /** Two genres only make a "warm-up into" idea if their median BPMs are this close (share of the lower one). */
 const PAIR_BPM_GAP = 0.15;
 
-/** "60" -> "1 hour", "90" -> "90 min", "120" -> "2 hours". */
-export function spokenLength(min: number): string {
-  if (min === 60) return '1 hour';
-  if (min >= 120 && min % 60 === 0) return `${min / 60} hours`;
-  return `${min} min`;
-}
-
-/** The longest usual set length that the tracks can fill (with some slack), capped at `max`. */
-function fitLength(availableMin: number, max: number): number | null {
-  const usable = availableMin * 0.85;
-  const steps = [120, 90, 60, 45, 30, 20].filter(m => m <= max);
-  return steps.find(m => m <= usable) ?? null;
-}
+/** Least music (played minutes) an idea needs before it's worth suggesting. */
+const MIN_IDEA_MINUTES = 20;
 
 function bpmWindow(sortedBpms: number[], width = 4): [number, number] {
   const [lo, hi] = densestWindow(sortedBpms, width);
@@ -78,6 +68,8 @@ function plainTag(tag: string): string | null {
 }
 
 const minutesOf = (tracks: Track[]) => tracks.reduce((s, t) => s + playedSeconds(t), 0) / 60;
+/** Can these tracks fill `min` minutes of a set (with some slack)? */
+const fills = (tracks: Track[], min: number) => minutesOf(tracks) * 0.85 >= min;
 
 function genreStats(tracks: Track[]): GenreStat[] {
   const by = new Map<string, { spoken: string; bpms: number[]; energy: number; tracks: Track[] }>();
@@ -112,6 +104,7 @@ function genreStats(tracks: Track[]): GenreStat[] {
 /** Does KeyArc read the prompt the way it was written? (same genres, phase by phase) */
 function readsAs(prompt: string, libraryTags: string[], genresPerPhase: string[][]): boolean {
   const plan = parsePrompt(prompt, libraryTags);
+  if (plan.understood === false) return false;
   if (plan.phases.length !== genresPerPhase.length) return false;
   return plan.phases.every((p, i) => {
     const want = genresPerPhase[i];
@@ -128,13 +121,7 @@ export function suggestPrompts(tracks: Track[], libraryTags: string[], max = 3):
   const usable = tracks.filter(t => t.bpm > 0 && t.camelotKey);
   if (usable.length < 4) return [];
 
-  const availableMin = minutesOf(usable);
-  const long = fitLength(availableMin, 120);
-  if (long === null) return [];
-  const mid = fitLength(availableMin, 90) ?? long;
-  const short = fitLength(availableMin, 45) ?? long;
-  // How long a set these particular tracks can fill
-  const lengthFor = (tracks: Track[], max: number) => fitLength(minutesOf(tracks), max);
+  if (!fills(usable, MIN_IDEA_MINUTES)) return [];
 
   // Genres with enough tracks to carry part of a set
   const minCount = Math.max(3, Math.round(usable.length * 0.08));
@@ -149,16 +136,13 @@ export function suggestPrompts(tracks: Track[], libraryTags: string[], max = 3):
   const allBpms = usable.map(t => t.bpm).sort((a, b) => a - b);
 
   if (genres.length > 0) {
-    // 1. The main genre, where its BPMs bunch up (sized by the tracks in that window;
-    //    if the window is too thin for a real set, leave the BPMs to the builder)
+    // 1. The main genre, where its BPMs bunch up. The range is only added when that window
+    //    alone can fill the default set; otherwise the builder picks the BPMs.
     const top = genres[0];
     const [lo, hi] = bpmWindow(top.bpms);
-    const inWindow = lengthFor(top.tracks.filter(t => t.bpm >= lo - 0.5 && t.bpm <= hi + 0.5), 120);
-    if (inWindow !== null && inWindow >= 45) add(`${spokenLength(inWindow)} ${top.spoken} ${lo}-${hi} bpm`, [[top.id]]);
-    else {
-      const topLen = lengthFor(top.tracks, 120);
-      if (topLen !== null) add(`${spokenLength(topLen)} ${top.spoken}`, [[top.id]]);
-    }
+    const inWindow = top.tracks.filter(t => t.bpm >= lo - 0.5 && t.bpm <= hi + 0.5);
+    if (fills(inWindow, DEFAULT_SET_MINUTES)) add(`${top.spoken} ${lo}-${hi} bpm`, [[top.id]]);
+    else if (fills(top.tracks, MIN_IDEA_MINUTES)) add(top.spoken, [[top.id]]);
 
     // 2. A journey from the calmer genre to the harder one. Only pair genres a DJ could
     //    actually mix between: median BPMs within about 15% (afro house at 122 into
@@ -166,19 +150,15 @@ export function suggestPrompts(tracks: Track[], libraryTags: string[], max = 3):
     const partner = genres.slice(1).find(g => Math.abs(g.median - top.median) <= Math.min(g.median, top.median) * PAIR_BPM_GAP);
     if (partner) {
       const [a, b] = [top, partner].sort((x, y) => x.median - y.median || x.energy - y.energy);
-      const len = lengthFor([...a.tracks, ...b.tracks], 90);
-      if (len !== null) add(`${spokenLength(len)} ${a.spoken} warm-up into ${b.spoken}`, [[a.id], [b.id]]);
-    } else {
-      const len = lengthFor(top.tracks, 90);
-      if (len !== null) add(`${spokenLength(len)} ${top.spoken} warm-up into peak`, [[top.id], []]);
+      if (fills([...a.tracks, ...b.tracks], MIN_IDEA_MINUTES)) add(`${a.spoken} warm-up into ${b.spoken}`, [[a.id], [b.id]]);
+    } else if (fills(top.tracks, MIN_IDEA_MINUTES)) {
+      add(`${top.spoken} warm-up into peak`, [[top.id], []]);
     }
 
-    // 3. Something shorter: the third genre (or the second) as an opener, or a closing set
+    // 3. The third genre (or the second) as an opener, or a closing set
     const other = genres[2] ?? genres[1];
-    const otherLen = other ? lengthFor(other.tracks, 45) : null;
-    if (other && otherLen !== null) add(`${spokenLength(otherLen)} ${other.spoken} opener`, [[other.id]]);
-    const closeLen = lengthFor(top.tracks, 45);
-    if (closeLen !== null) add(`${spokenLength(closeLen)} ${top.spoken} closing set`, [[top.id]]);
+    if (other && fills(other.tracks, MIN_IDEA_MINUTES)) add(`${other.spoken} opener`, [[other.id]]);
+    if (fills(top.tracks, MIN_IDEA_MINUTES)) add(`${top.spoken} closing set`, [[top.id]]);
   }
 
   // No usable Genre tags (or still room): go by BPM alone
@@ -187,10 +167,10 @@ export function suggestPrompts(tracks: Track[], libraryTags: string[], max = 3):
     const highBpms = allBpms.slice(Math.floor(allBpms.length * 0.6));
     const [l1, h1] = bpmWindow(lowBpms);
     const [l2, h2] = bpmWindow(highBpms);
-    if (l2 >= h1) add(`${spokenLength(mid)} warm-up ${l1}-${h1} bpm into peak ${l2}-${h2} bpm`, [[], []]);
+    if (l2 >= h1) add(`warm-up ${l1}-${h1} bpm into peak ${l2}-${h2} bpm`, [[], []]);
     const [lo, hi] = bpmWindow(allBpms);
-    add(`${spokenLength(long)} ${lo}-${hi} bpm`, [[]]);
-    add(`${spokenLength(short)} closing set`, [[]]);
+    add(`${lo}-${hi} bpm`, [[]]);
+    add('closing set', [[]]);
   }
 
   return out;

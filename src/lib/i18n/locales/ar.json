@@ -1,7 +1,7 @@
 {
   "header.language": "اللغة",
   "header.support": "اشترِ لي قهوة",
-  "toast.capped": "تم تحديد السِت بـ 500 مقطع للحفاظ على الأداء. لترتيب سِتات محددة، اختر قوائم تشغيل أصغر.",
+  "toast.capped": "تم تحديد السِت بـ 1000 مقطع للحفاظ على الأداء. لترتيب سِتات محددة، اختر قوائم تشغيل أصغر.",
   "common.close": "إغلاق",
   "common.gotIt": "فهمت",
   "onboarding.title": "طريقة التصدير من Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "ابنِ مجموعة مختلفة من الطلب نفسه",
   "builder.understood": "المفهوم:",
   "builder.minutes": "{count} دقيقة",
+  "builder.defaultMinutes": "حتى {count} دقيقة",
+  "builder.defaultMinutesHint": "لم تُكتب مدة، لذا تستمر المجموعة حتى ساعة واحدة. أضف مدة، مثل \"90 min\"، لتغييرها.",
   "builder.anyGenre": "أي نوع",
   "builder.role.warmup": "إحماء",
   "builder.role.build": "تصاعد",
@@ -137,7 +139,7 @@
   "picker.search": "ابحث في قوائم التشغيل",
   "picker.add": "أضف إلى التحديد",
   "picker.hint": "حدّد عدة مربعات لدمج قوائم التشغيل.",
-  "deck.placeholder": "اختياري: صِف سِتًا (الإنجليزية أفضل)، مثل 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "اختياري: صِف سِتًا (الإنجليزية أفضل)، مثل deep house warm-up into peak-time techno",
   "deck.shortcut": "اضغط / للكتابة هنا",
   "deck.clear": "مسح",
   "deck.sort": "رتّب قائمة التشغيل",
@@ -217,7 +219,7 @@
   "common.reportHint": "يفتح بلاغًا عامًا على GitHub. صِف ما حدث، لكن لا ترفق ملف collection.xml أبدًا.",
   "picker.empty": "فارغة",
   "table.skipToSave": "انتقل إلى الحفظ",
-  "deck.unclear": "لم أفهم ذلك. جرّب مدة أو نوعًا موسيقيًا أو BPM، مثل \"60 min house 122-126 bpm\".",
+  "deck.unclear": "لم أفهم ذلك. جرّب مدة أو نوعًا موسيقيًا أو BPM، مثل \"house 122-126 bpm\".",
   "export.shortcut": "اختصار: Ctrl+S (أو ⌘S على Mac)",
   "done.problem": "لم ينجح الأمر في Rekordbox؟"
 }

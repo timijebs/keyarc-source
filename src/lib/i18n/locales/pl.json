@@ -1,7 +1,7 @@
 {
   "header.language": "Język",
   "header.support": "Postaw mi kawę",
-  "toast.capped": "Setlista ograniczona do 500 utworów ze względu na wydajność. Aby ułożyć konkretne sety, wybierz mniejsze playlisty.",
+  "toast.capped": "Setlista ograniczona do 1000 utworów ze względu na wydajność. Aby ułożyć konkretne sety, wybierz mniejsze playlisty.",
   "common.close": "Zamknij",
   "common.gotIt": "Rozumiem",
   "onboarding.title": "Jak wyeksportować z Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Zbuduj inny set z tego samego opisu",
   "builder.understood": "Zrozumiano:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "do {count} min",
+  "builder.defaultMinutesHint": "Nie podano długości, więc set trwa do 1 godziny. Dodaj ją, np. \"90 min\", żeby to zmienić.",
   "builder.anyGenre": "dowolny gatunek",
   "builder.role.warmup": "rozgrzewka",
   "builder.role.build": "budowanie",
@@ -137,7 +139,7 @@
   "picker.search": "Szukaj playlist",
   "picker.add": "Dodaj do wyboru",
   "picker.hint": "Zaznacz kilka pól, aby połączyć playlisty.",
-  "deck.placeholder": "Opcjonalnie: opisz set (najlepiej po angielsku), np. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Opcjonalnie: opisz set (najlepiej po angielsku), np. deep house warm-up into peak-time techno",
   "deck.shortcut": "Naciśnij /, aby pisać tutaj",
   "deck.clear": "Wyczyść",
   "deck.sort": "Sortuj playlistę",
@@ -217,7 +219,7 @@
   "common.reportHint": "Otwiera publiczne zgłoszenie na GitHubie. Opisz, co się stało, ale nigdy nie załączaj swojego collection.xml.",
   "picker.empty": "Pusta",
   "table.skipToSave": "Przejdź do zapisu",
-  "deck.unclear": "Nie zrozumiałem. Spróbuj podać długość, gatunek lub BPM, np. \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Nie zrozumiałem. Spróbuj podać długość, gatunek lub BPM, np. \"house 122-126 bpm\".",
   "export.shortcut": "Skrót: Ctrl+S (⌘S na Macu)",
   "done.problem": "Nie zadziałało w Rekordboxie?"
 }

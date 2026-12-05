@@ -1,7 +1,7 @@
 {
   "header.language": "Idioma",
   "header.support": "Invítame a un café",
-  "toast.capped": "El setlist se limita a 500 pistas para mantener el rendimiento. Para secuenciar sets concretos, elige playlists más pequeñas.",
+  "toast.capped": "El setlist se limita a 1000 pistas para mantener el rendimiento. Para secuenciar sets concretos, elige playlists más pequeñas.",
   "common.close": "Cerrar",
   "common.gotIt": "Entendido",
   "onboarding.title": "Cómo exportar desde Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Crear un set distinto con la misma petición",
   "builder.understood": "Entendido:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "hasta {count} min",
+  "builder.defaultMinutesHint": "No escribiste una duración, así que el set dura hasta 1 hora. Añade una, como \"90 min\", para cambiarlo.",
   "builder.anyGenre": "cualquier género",
   "builder.role.warmup": "warm-up",
   "builder.role.build": "subida",
@@ -137,7 +139,7 @@
   "picker.search": "Buscar playlists",
   "picker.add": "Añadir a la selección",
   "picker.hint": "Marca varias casillas para combinar playlists.",
-  "deck.placeholder": "Opcional: describe un set (mejor en inglés), p. ej. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Opcional: describe un set (mejor en inglés), p. ej. deep house warm-up into peak-time techno",
   "deck.shortcut": "Pulsa / para escribir aquí",
   "deck.clear": "Borrar",
   "deck.sort": "Ordenar playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Abre un issue público en GitHub. Cuenta qué pasó, pero nunca adjuntes tu collection.xml.",
   "picker.empty": "Vacía",
   "table.skipToSave": "Saltar a guardar",
-  "deck.unclear": "No lo he entendido. Prueba con una duración, un género o un BPM, como \"60 min house 122-126 bpm\".",
+  "deck.unclear": "No lo he entendido. Prueba con una duración, un género o un BPM, como \"house 122-126 bpm\".",
   "export.shortcut": "Atajo: Ctrl+S (⌘S en Mac)",
   "done.problem": "¿No funcionó en Rekordbox?"
 }

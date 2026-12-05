@@ -1,7 +1,7 @@
 {
   "header.language": "언어",
   "header.support": "커피 한 잔 사주기",
-  "toast.capped": "성능을 위해 셋리스트는 500곡으로 제한됩니다. 특정 셋을 만들려면 더 작은 플레이리스트를 선택하세요.",
+  "toast.capped": "성능을 위해 셋리스트는 1000곡으로 제한됩니다. 특정 셋을 만들려면 더 작은 플레이리스트를 선택하세요.",
   "common.close": "닫기",
   "common.gotIt": "확인",
   "onboarding.title": "Rekordbox에서 내보내는 방법",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "같은 요청으로 다른 세트 만들기",
   "builder.understood": "이해한 내용:",
   "builder.minutes": "{count}분",
+  "builder.defaultMinutes": "최대 {count}분",
+  "builder.defaultMinutesHint": "길이를 입력하지 않아 세트는 최대 1시간입니다. 바꾸려면 \"90 min\"처럼 길이를 입력하세요.",
   "builder.anyGenre": "모든 장르",
   "builder.role.warmup": "워밍업",
   "builder.role.build": "빌드업",
@@ -137,7 +139,7 @@
   "picker.search": "플레이리스트 검색",
   "picker.add": "선택에 추가",
   "picker.hint": "여러 개를 체크하면 플레이리스트를 합칠 수 있습니다.",
-  "deck.placeholder": "선택 사항: 세트를 설명하세요(영어가 가장 잘 됩니다). 예: 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "선택 사항: 세트를 설명하세요(영어가 가장 잘 됩니다). 예: deep house warm-up into peak-time techno",
   "deck.shortcut": "/ 키를 눌러 여기에 입력",
   "deck.clear": "지우기",
   "deck.sort": "플레이리스트 정렬",
@@ -217,7 +219,7 @@
   "common.reportHint": "GitHub에 공개 issue를 엽니다. 무슨 일이 있었는지 적어 주세요. collection.xml은 절대 첨부하지 마세요.",
   "picker.empty": "비어 있음",
   "table.skipToSave": "저장으로 건너뛰기",
-  "deck.unclear": "이해하지 못했어요. 길이, 장르 또는 BPM을 넣어 보세요. 예: \"60 min house 122-126 bpm\"",
+  "deck.unclear": "이해하지 못했어요. 길이, 장르 또는 BPM을 넣어 보세요. 예: \"house 122-126 bpm\"",
   "export.shortcut": "단축키: Ctrl+S (Mac은 ⌘S)",
   "done.problem": "Rekordbox에서 안 됐나요?"
 }

@@ -489,7 +489,9 @@ export function buildSet(tracks: Track[], plan: SetPlan, options: BuildOptions):
     playedSec: Math.round(elapsed),
     targetSec,
     phases: builtPhases,
-    short: elapsed < targetSec * 0.9,
+    // Only "shorter than asked" when a length was actually asked for: with no length typed,
+    // a set from a small playlist is simply as long as that playlist allows (up to the default).
+    short: !plan.defaultDuration && elapsed < targetSec * 0.9,
   };
 }
 

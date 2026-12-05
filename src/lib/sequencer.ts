@@ -77,6 +77,15 @@ function getCompatibleKeys(key: string, mode: SequencingMode): string[] {
   return comp;
 }
 
+/**
+ * Longest setlist a sort makes. Matches the app's limit for sorting (bigger selections
+ * build a set instead), so "Every track" really keeps every track of anything it sorts.
+ */
+export const MAX_SET_TRACKS = 1000;
+
+/** Extra setlists shorter than this share of the first one aren't offered. */
+const MIN_ALTERNATIVE_SHARE = 0.2;
+
 function buildSequence(
   startTrackId: number, 
   trackMap: Map<number, Track>, 
@@ -89,7 +98,7 @@ function buildSequence(
   let currentTrackId = startTrackId;
   let wasCapped = false;
 
-  while (sequence.length < 500) {
+  while (sequence.length < MAX_SET_TRACKS) {
     const currentTrack = trackMap.get(currentTrackId)!;
     const compatibleKeys = getCompatibleKeys(currentTrack.camelotKey!, options.mode);
     
@@ -183,7 +192,7 @@ function buildSequence(
     currentTrackId = nextTrackId;
   }
   
-  if (sequence.length === 500) {
+  if (sequence.length === MAX_SET_TRACKS) {
     // If there were more tracks available, mark as capped
     if (sequence.length < trackMap.size) wasCapped = true;
   }
@@ -294,17 +303,15 @@ export function sequenceTracks(tracks: Track[], options: SequencingOptions): Seq
     finalWasCapped = allSequences[0].wasCapped;
   }
 
-  // Fallback: Append all invalid/unmatched tracks to the bottom of the generated sequences
-  if (invalidTrackIds.length > 0) {
-    for (const seq of topDistinct) {
-      seq.push(...invalidTrackIds);
-      if (seq.length > 500) {
-        finalWasCapped = true;
-      }
-    }
-  }
+  // A second or third setlist only earns a tab if it's a real alternative: one a fifth the
+  // length of the first (9 tracks next to 201) is a leftover cluster, not a choice.
+  const minAlternative = topDistinct[0].length * MIN_ALTERNATIVE_SHARE;
+  const offered = topDistinct.filter((seq, i) => i === 0 || seq.length >= minAlternative);
 
-  return { sequences: topDistinct, wasCapped: finalWasCapped };
+  // Tracks without a key or BPM are NOT added here: they can't be placed in key, and adding
+  // them to every setlist put the same unanalysed tracks at the end of all three. The app
+  // lists them under "left out" (marked "no key/BPM"), one click from being added.
+  return { sequences: offered, wasCapped: finalWasCapped };
 }
 
 export type SortAlternatives = {

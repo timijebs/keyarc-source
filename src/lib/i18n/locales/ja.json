@@ -1,7 +1,7 @@
 {
   "header.language": "言語",
   "header.support": "コーヒーをおごる",
-  "toast.capped": "パフォーマンス維持のため、セットリストは500曲までに制限されています。特定のセットを組むには、小さめのプレイリストを選んでください。",
+  "toast.capped": "パフォーマンス維持のため、セットリストは1000曲までに制限されています。特定のセットを組むには、小さめのプレイリストを選んでください。",
   "common.close": "閉じる",
   "common.gotIt": "OK",
   "onboarding.title": "Rekordboxからのエクスポート方法",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "同じ指示から別のセットを作る",
   "builder.understood": "解釈：",
   "builder.minutes": "{count}分",
+  "builder.defaultMinutes": "最大{count}分",
+  "builder.defaultMinutesHint": "長さが入力されていないため、セットは最大1時間です。変えるには \"90 min\" のように長さを入力してください。",
   "builder.anyGenre": "ジャンル指定なし",
   "builder.role.warmup": "ウォームアップ",
   "builder.role.build": "ビルド",
@@ -137,7 +139,7 @@
   "picker.search": "プレイリストを検索",
   "picker.add": "選択に追加",
   "picker.hint": "複数にチェックするとプレイリストを組み合わせられます。",
-  "deck.placeholder": "任意：セットを説明（英語が最適）例：90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "任意：セットを説明（英語が最適）例：deep house warm-up into peak-time techno",
   "deck.shortcut": "/ キーでここに入力",
   "deck.clear": "クリア",
   "deck.sort": "プレイリストを並べ替え",
@@ -217,7 +219,7 @@
   "common.reportHint": "GitHubで公開のissueを開きます。何が起きたかを書いてください。collection.xmlは絶対に添付しないでください。",
   "picker.empty": "空",
   "table.skipToSave": "保存へスキップ",
-  "deck.unclear": "よくわかりませんでした。長さ、ジャンル、BPMを入れてみてください（例：\"60 min house 122-126 bpm\"）。",
+  "deck.unclear": "よくわかりませんでした。長さ、ジャンル、BPMを入れてみてください（例：\"house 122-126 bpm\"）。",
   "export.shortcut": "ショートカット：Ctrl+S（Macは⌘S）",
   "done.problem": "Rekordboxでうまくいきませんでしたか？"
 }

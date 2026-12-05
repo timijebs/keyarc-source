@@ -139,13 +139,32 @@ describe('sequenceTracks', () => {
     expect(sequences[0].slice(0, 2)).toEqual([1, 3]);
   });
 
-  it('appends tracks without a key or BPM to the end of every sequence', () => {
+  it('leaves tracks without a key or BPM out of Best matches setlists (the app lists them)', () => {
     const tracks = [track(1, '8A', 124), track(2, '9A', 125), track(3, null, 126), track(4, '10A', 0)];
     const { sequences } = sequenceTracks(tracks, safePure);
     expect(sequences.length).toBeGreaterThan(0);
     for (const seq of sequences) {
-      expect(seq.slice(-2)).toEqual([3, 4]);
+      expect(seq).not.toContain(3);
+      expect(seq).not.toContain(4);
     }
+  });
+
+  it('does not offer a tiny leftover cluster as another setlist', () => {
+    // 30 house tracks that chain together, plus 3 hip-hop tracks at 80 BPM on their own
+    const house = Array.from({ length: 30 }, (_, i) => track(100 + i, ['8A', '9A', '8B'][i % 3], 120 + i * 0.1));
+    const hiphop = [track(1, '3A', 80), track(2, '3A', 80.5), track(3, '3B', 81)];
+    const { sequences } = sequenceTracks([...house, ...hiphop], safePure);
+    for (const seq of sequences.slice(1)) expect(seq.length).toBeGreaterThanOrEqual(sequences[0].length * 0.2);
+    expect(sequences.some(seq => seq.length === 3)).toBe(false);
+  });
+
+  it('keeps every track in Every track mode, past the old 500-track cap', () => {
+    const keys = ['8A', '9A', '10A', '8B', '9B', '3A'];
+    const tracks = Array.from({ length: 736 }, (_, i) => track(1000 + i, keys[i % keys.length], 90 + (i % 80)));
+    const { sequences, wasCapped } = sequenceTracks(tracks, { bpmTolerancePercent: 4, mode: 'safe', strategy: 'forced' });
+    expect(sequences[0]).toHaveLength(736);
+    expect(new Set(sequences[0]).size).toBe(736);
+    expect(wasCapped).toBe(false);
   });
 
   it('keeps tracks without a key or BPM in Forced mode too, at the end', () => {

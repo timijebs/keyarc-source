@@ -1,7 +1,7 @@
 {
   "header.language": "Idioma",
   "header.support": "Me pague um café",
-  "toast.capped": "Setlist limitada a 500 faixas para manter o desempenho. Para sequenciar sets específicos, escolha playlists menores.",
+  "toast.capped": "Setlist limitada a 1000 faixas para manter o desempenho. Para sequenciar sets específicos, escolha playlists menores.",
   "common.close": "Fechar",
   "common.gotIt": "Entendi",
   "onboarding.title": "Como exportar do Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Montar um set diferente com o mesmo pedido",
   "builder.understood": "Entendido:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "até {count} min",
+  "builder.defaultMinutesHint": "Nenhuma duração digitada, então o set vai até 1 hora. Adicione uma, como \"90 min\", para mudar.",
   "builder.anyGenre": "qualquer gênero",
   "builder.role.warmup": "warm-up",
   "builder.role.build": "subida",
@@ -137,7 +139,7 @@
   "picker.search": "Buscar playlists",
   "picker.add": "Adicionar à seleção",
   "picker.hint": "Marque várias caixas para combinar playlists.",
-  "deck.placeholder": "Opcional: descreva um set (inglês funciona melhor), ex. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Opcional: descreva um set (inglês funciona melhor), ex. deep house warm-up into peak-time techno",
   "deck.shortcut": "Aperte / para digitar aqui",
   "deck.clear": "Limpar",
   "deck.sort": "Ordenar playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Abre uma issue pública no GitHub. Conte o que aconteceu, mas nunca anexe seu collection.xml.",
   "picker.empty": "Vazia",
   "table.skipToSave": "Pular para salvar",
-  "deck.unclear": "Não entendi. Tente uma duração, um gênero ou um BPM, como \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Não entendi. Tente uma duração, um gênero ou um BPM, como \"house 122-126 bpm\".",
   "export.shortcut": "Atalho: Ctrl+S (⌘S no Mac)",
   "done.problem": "Não funcionou no Rekordbox?"
 }

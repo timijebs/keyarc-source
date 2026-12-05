@@ -1,7 +1,7 @@
 {
   "header.language": "Bahasa",
   "header.support": "Traktir saya kopi",
-  "toast.capped": "Setlist dibatasi 500 lagu agar performa tetap lancar. Untuk mengurutkan set tertentu, pilih playlist yang lebih kecil.",
+  "toast.capped": "Setlist dibatasi 1000 lagu agar performa tetap lancar. Untuk mengurutkan set tertentu, pilih playlist yang lebih kecil.",
   "common.close": "Tutup",
   "common.gotIt": "Mengerti",
   "onboarding.title": "Cara ekspor dari Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Buat set berbeda dari permintaan yang sama",
   "builder.understood": "Dipahami:",
   "builder.minutes": "{count} mnt",
+  "builder.defaultMinutes": "hingga {count} mnt",
+  "builder.defaultMinutesHint": "Tidak ada durasi yang diketik, jadi set berjalan hingga 1 jam. Tambahkan satu, seperti \"90 min\", untuk mengubahnya.",
   "builder.anyGenre": "genre apa saja",
   "builder.role.warmup": "pemanasan",
   "builder.role.build": "naik",
@@ -137,7 +139,7 @@
   "picker.search": "Cari playlist",
   "picker.add": "Tambahkan ke pilihan",
   "picker.hint": "Centang beberapa kotak untuk menggabungkan playlist.",
-  "deck.placeholder": "Opsional: jelaskan set (paling bagus dalam bahasa Inggris), mis. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Opsional: jelaskan set (paling bagus dalam bahasa Inggris), mis. deep house warm-up into peak-time techno",
   "deck.shortcut": "Tekan / untuk mengetik di sini",
   "deck.clear": "Hapus",
   "deck.sort": "Urutkan playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Membuka issue publik di GitHub. Ceritakan apa yang terjadi, tapi jangan pernah melampirkan collection.xml kamu.",
   "picker.empty": "Kosong",
   "table.skipToSave": "Lompat ke simpan",
-  "deck.unclear": "Belum paham. Coba tulis durasi, genre, atau BPM, misalnya \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Belum paham. Coba tulis durasi, genre, atau BPM, misalnya \"house 122-126 bpm\".",
   "export.shortcut": "Pintasan: Ctrl+S (⌘S di Mac)",
   "done.problem": "Tidak berhasil di Rekordbox?"
 }

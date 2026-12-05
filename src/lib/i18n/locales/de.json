@@ -1,7 +1,7 @@
 {
   "header.language": "Sprache",
   "header.support": "Spendier mir einen Kaffee",
-  "toast.capped": "Setlist auf 500 Tracks begrenzt, um die Leistung zu erhalten. Für bestimmte Sets wähle kleinere Playlists.",
+  "toast.capped": "Setlist auf 1000 Tracks begrenzt, um die Leistung zu erhalten. Für bestimmte Sets wähle kleinere Playlists.",
   "common.close": "Schließen",
   "common.gotIt": "Verstanden",
   "onboarding.title": "Export aus Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Aus demselben Prompt ein anderes Set bauen",
   "builder.understood": "Verstanden:",
   "builder.minutes": "{count} Min.",
+  "builder.defaultMinutes": "bis zu {count} Min.",
+  "builder.defaultMinutesHint": "Keine Länge angegeben, also läuft das Set bis zu 1 Stunde. Gib eine an, z. B. \"90 min\", um das zu ändern.",
   "builder.anyGenre": "jedes Genre",
   "builder.role.warmup": "Warm-up",
   "builder.role.build": "Aufbau",
@@ -137,7 +139,7 @@
   "picker.search": "Playlists durchsuchen",
   "picker.add": "Zur Auswahl hinzufügen",
   "picker.hint": "Setze mehrere Häkchen, um Playlists zu kombinieren.",
-  "deck.placeholder": "Optional: Set beschreiben (Englisch klappt am besten), z. B. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Optional: Set beschreiben (Englisch klappt am besten), z. B. deep house warm-up into peak-time techno",
   "deck.shortcut": "Drücke /, um hier zu tippen",
   "deck.clear": "Leeren",
   "deck.sort": "Playlist sortieren",
@@ -217,7 +219,7 @@
   "common.reportHint": "Öffnet ein öffentliches GitHub-Issue. Beschreib, was passiert ist, aber häng nie deine collection.xml an.",
   "picker.empty": "Leer",
   "table.skipToSave": "Zum Speichern springen",
-  "deck.unclear": "Das hab ich nicht verstanden. Probier eine Länge, ein Genre oder BPM, z. B. \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Das hab ich nicht verstanden. Probier eine Länge, ein Genre oder BPM, z. B. \"house 122-126 bpm\".",
   "export.shortcut": "Tastenkürzel: Strg+S (⌘S auf dem Mac)",
   "done.problem": "Hat es in Rekordbox nicht geklappt?"
 }

@@ -1,7 +1,7 @@
 {
   "header.language": "Langue",
   "header.support": "Offrez-moi un café",
-  "toast.capped": "Setlist limitée à 500 morceaux pour préserver les performances. Pour séquencer des sets précis, choisis des playlists plus petites.",
+  "toast.capped": "Setlist limitée à 1000 morceaux pour préserver les performances. Pour séquencer des sets précis, choisis des playlists plus petites.",
   "common.close": "Fermer",
   "common.gotIt": "Compris",
   "onboarding.title": "Exporter depuis Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Construire un autre set à partir de la même demande",
   "builder.understood": "Compris :",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "jusqu'à {count} min",
+  "builder.defaultMinutesHint": "Aucune durée indiquée, donc le set dure jusqu'à 1 heure. Ajoute-en une, comme \"90 min\", pour la changer.",
   "builder.anyGenre": "tout genre",
   "builder.role.warmup": "warm-up",
   "builder.role.build": "montée",
@@ -137,7 +139,7 @@
   "picker.search": "Rechercher une playlist",
   "picker.add": "Ajouter à la sélection",
   "picker.hint": "Coche plusieurs cases pour combiner des playlists.",
-  "deck.placeholder": "Facultatif : décris un set (l'anglais marche le mieux), ex. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Facultatif : décris un set (l'anglais marche le mieux), ex. deep house warm-up into peak-time techno",
   "deck.shortcut": "Appuie sur / pour écrire ici",
   "deck.clear": "Effacer",
   "deck.sort": "Trier la playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Ouvre un ticket public sur GitHub. Décris ce qui s'est passé, mais ne joins jamais ton collection.xml.",
   "picker.empty": "Vide",
   "table.skipToSave": "Aller à l'enregistrement",
-  "deck.unclear": "Je n'ai pas compris. Essaie une durée, un genre ou un BPM, par exemple \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Je n'ai pas compris. Essaie une durée, un genre ou un BPM, par exemple \"house 122-126 bpm\".",
   "export.shortcut": "Raccourci : Ctrl+S (⌘S sur Mac)",
   "done.problem": "Ça n'a pas marché dans Rekordbox ?"
 }

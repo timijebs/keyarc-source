@@ -1,7 +1,7 @@
 {
   "header.language": "Language",
   "header.support": "Buy me a coffee",
-  "toast.capped": "Setlist capped at 500 tracks to preserve performance. To sequence specific sets, select smaller playlists.",
+  "toast.capped": "Setlist capped at 1,000 tracks to preserve performance. To sequence specific sets, select smaller playlists.",
   "common.close": "Close",
   "common.gotIt": "Got it",
   "onboarding.title": "How to export from Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Build a different set from the same prompt",
   "builder.understood": "Understood:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "up to {count} min",
+  "builder.defaultMinutesHint": "No length typed, so the set runs up to 1 hour. Add one, like \"90 min\", to change it.",
   "builder.anyGenre": "any genre",
   "builder.role.warmup": "warm-up",
   "builder.role.build": "build",
@@ -137,7 +139,7 @@
   "picker.search": "Search playlists",
   "picker.add": "Add to selection",
   "picker.hint": "Tick several boxes to combine playlists.",
-  "deck.placeholder": "Optional: describe a set, e.g. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Optional: describe a set, e.g. deep house warm-up into peak-time techno",
   "deck.shortcut": "Press / to type here",
   "deck.clear": "Clear",
   "deck.sort": "Sort playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Opens a public GitHub issue. Describe what happened, but never attach your collection.xml.",
   "picker.empty": "Empty",
   "table.skipToSave": "Skip to save",
-  "deck.unclear": "Didn't catch that. Try a length, a genre or a BPM, like \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Didn't catch that. Try a length, a genre or a BPM, like \"house 122-126 bpm\".",
   "export.shortcut": "Shortcut: Ctrl+S (⌘S on Mac)",
   "done.problem": "Didn't work in Rekordbox?"
 }

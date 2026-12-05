@@ -4,8 +4,8 @@
   // of two competing ones.) The prompt is read as you type so you see what KeyArc
   // understood before you press anything; the build itself runs in the worker.
   //
-  // Big selection (preferBuild, over 1,000 tracks): sorting takes long and gives a
-  // capped 500-track list, so the button always builds. An empty box builds the first
+  // Big selection (preferBuild, over 1,000 tracks): sorting takes long and the list would
+  // be cut at 1,000 tracks, so the button always builds. An empty box builds the first
   // idea (shown as the placeholder) instead of sorting.
   //
   // Text with nothing KeyArc recognises ("asdf") doesn't build a random hour: the
@@ -157,7 +157,11 @@
     <span class="text-amber-300/90" role="status">{$t('deck.unclear')}</span>
   {:else if plan}
     <span class="text-ink-600">{$t('builder.understood')}</span>
-    <span class="font-mono font-semibold text-white">{$t('builder.minutes', { count: plan.durationMin })}</span>
+    {#if plan.defaultDuration}
+      <span class="font-mono text-ink-700" title={$t('builder.defaultMinutesHint')}>{$t('builder.defaultMinutes', { count: plan.durationMin })}</span>
+    {:else}
+      <span class="font-mono font-semibold text-white">{$t('builder.minutes', { count: plan.durationMin })}</span>
+    {/if}
     {#each plan.phases as ph, i}
       {#if i > 0}<span class="text-ink-500" aria-hidden="true">→</span>{/if}
       <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border font-semibold {ROLE_CLASS[ph.role]}">

@@ -1,7 +1,7 @@
 {
   "header.language": "Taal",
   "header.support": "Trakteer me op koffie",
-  "toast.capped": "Setlist beperkt tot 500 tracks voor de prestaties. Kies kleinere playlists om specifieke sets te sequencen.",
+  "toast.capped": "Setlist beperkt tot 1000 tracks voor de prestaties. Kies kleinere playlists om specifieke sets te sequencen.",
   "common.close": "Sluiten",
   "common.gotIt": "Begrepen",
   "onboarding.title": "Exporteren uit Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Een andere set bouwen met dezelfde prompt",
   "builder.understood": "Begrepen:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "tot {count} min",
+  "builder.defaultMinutesHint": "Geen lengte getypt, dus de set duurt tot 1 uur. Voeg er een toe, zoals \"90 min\", om dat te veranderen.",
   "builder.anyGenre": "elk genre",
   "builder.role.warmup": "warm-up",
   "builder.role.build": "opbouw",
@@ -137,7 +139,7 @@
   "picker.search": "Playlists zoeken",
   "picker.add": "Aan selectie toevoegen",
   "picker.hint": "Vink meerdere vakjes aan om playlists te combineren.",
-  "deck.placeholder": "Optioneel: beschrijf een set (Engels werkt het best), bijv. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Optioneel: beschrijf een set (Engels werkt het best), bijv. deep house warm-up into peak-time techno",
   "deck.shortcut": "Druk op / om hier te typen",
   "deck.clear": "Wissen",
   "deck.sort": "Playlist sorteren",
@@ -217,7 +219,7 @@
   "common.reportHint": "Opent een openbare GitHub-issue. Beschrijf wat er gebeurde, maar voeg nooit je collection.xml toe.",
   "picker.empty": "Leeg",
   "table.skipToSave": "Naar opslaan",
-  "deck.unclear": "Dat begreep ik niet. Probeer een lengte, een genre of een BPM, zoals \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Dat begreep ik niet. Probeer een lengte, een genre of een BPM, zoals \"house 122-126 bpm\".",
   "export.shortcut": "Sneltoets: Ctrl+S (⌘S op Mac)",
   "done.problem": "Werkte het niet in Rekordbox?"
 }

@@ -1,7 +1,7 @@
 {
   "header.language": "भाषा",
   "header.support": "मुझे कॉफ़ी पिलाएँ",
-  "toast.capped": "परफ़ॉर्मेंस बनाए रखने के लिए सेटलिस्ट 500 ट्रैक तक सीमित है। ख़ास सेट बनाने के लिए छोटी प्लेलिस्ट चुनें।",
+  "toast.capped": "परफ़ॉर्मेंस बनाए रखने के लिए सेटलिस्ट 1000 ट्रैक तक सीमित है। ख़ास सेट बनाने के लिए छोटी प्लेलिस्ट चुनें।",
   "common.close": "बंद करें",
   "common.gotIt": "समझ गया",
   "onboarding.title": "Rekordbox से एक्सपोर्ट कैसे करें",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "उसी अनुरोध से अलग सेट बनाएँ",
   "builder.understood": "समझा गया:",
   "builder.minutes": "{count} मिनट",
+  "builder.defaultMinutes": "{count} मिनट तक",
+  "builder.defaultMinutesHint": "कोई लंबाई नहीं लिखी, इसलिए सेट 1 घंटे तक चलेगा। बदलने के लिए \"90 min\" जैसी लंबाई जोड़ें।",
   "builder.anyGenre": "कोई भी जॉनर",
   "builder.role.warmup": "वॉर्म-अप",
   "builder.role.build": "बिल्ड",
@@ -137,7 +139,7 @@
   "picker.search": "प्लेलिस्ट खोजें",
   "picker.add": "चयन में जोड़ें",
   "picker.hint": "प्लेलिस्ट मिलाने के लिए कई बॉक्स चुनें।",
-  "deck.placeholder": "वैकल्पिक: सेट का वर्णन करें (अंग्रेज़ी सबसे अच्छी चलती है), जैसे 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "वैकल्पिक: सेट का वर्णन करें (अंग्रेज़ी सबसे अच्छी चलती है), जैसे deep house warm-up into peak-time techno",
   "deck.shortcut": "यहाँ लिखने के लिए / दबाएँ",
   "deck.clear": "साफ़ करें",
   "deck.sort": "प्लेलिस्ट सॉर्ट करें",
@@ -217,7 +219,7 @@
   "common.reportHint": "GitHub पर एक सार्वजनिक issue खुलता है। बताएं कि क्या हुआ, लेकिन अपनी collection.xml कभी अटैच न करें।",
   "picker.empty": "खाली",
   "table.skipToSave": "सेव पर जाएं",
-  "deck.unclear": "समझ नहीं आया। लंबाई, जॉनर या BPM लिखकर देखें, जैसे \"60 min house 122-126 bpm\"।",
+  "deck.unclear": "समझ नहीं आया। लंबाई, जॉनर या BPM लिखकर देखें, जैसे \"house 122-126 bpm\"।",
   "export.shortcut": "शॉर्टकट: Ctrl+S (Mac पर ⌘S)",
   "done.problem": "Rekordbox में काम नहीं किया?"
 }

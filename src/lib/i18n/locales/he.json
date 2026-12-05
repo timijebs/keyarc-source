@@ -1,7 +1,7 @@
 {
   "header.language": "שפה",
   "header.support": "קנו לי קפה",
-  "toast.capped": "הסט הוגבל ל-500 טראקים כדי לשמור על ביצועים. כדי לסדר סטים מסוימים, בחרו פלייליסטים קטנים יותר.",
+  "toast.capped": "הסט הוגבל ל-1000 טראקים כדי לשמור על ביצועים. כדי לסדר סטים מסוימים, בחרו פלייליסטים קטנים יותר.",
   "common.close": "סגירה",
   "common.gotIt": "הבנתי",
   "onboarding.title": "איך מייצאים מ-Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "לבנות סט אחר מאותה בקשה",
   "builder.understood": "הובן:",
   "builder.minutes": "{count} דק'",
+  "builder.defaultMinutes": "עד {count} דק'",
+  "builder.defaultMinutesHint": "לא הוקלד אורך, אז הסט נמשך עד שעה. הוסיפו אורך, למשל \"90 min\", כדי לשנות.",
   "builder.anyGenre": "כל ז'אנר",
   "builder.role.warmup": "חימום",
   "builder.role.build": "בנייה",
@@ -137,7 +139,7 @@
   "picker.search": "חיפוש פלייליסטים",
   "picker.add": "הוספה לבחירה",
   "picker.hint": "סמנו כמה תיבות כדי לשלב פלייליסטים.",
-  "deck.placeholder": "אופציונלי: תארו סט (באנגלית עובד הכי טוב), למשל 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "אופציונלי: תארו סט (באנגלית עובד הכי טוב), למשל deep house warm-up into peak-time techno",
   "deck.shortcut": "הקישו / כדי להקליד כאן",
   "deck.clear": "ניקוי",
   "deck.sort": "מיון פלייליסט",
@@ -217,7 +219,7 @@
   "common.reportHint": "פותח issue ציבורי ב-GitHub. תארו מה קרה, אבל לעולם אל תצרפו את ה-collection.xml שלכם.",
   "picker.empty": "ריק",
   "table.skipToSave": "דילוג לשמירה",
-  "deck.unclear": "לא הבנתי. נסו אורך, ז'אנר או BPM, למשל \"60 min house 122-126 bpm\".",
+  "deck.unclear": "לא הבנתי. נסו אורך, ז'אנר או BPM, למשל \"house 122-126 bpm\".",
   "export.shortcut": "קיצור: Ctrl+S ‏(⌘S ב-Mac)",
   "done.problem": "לא עבד ב-Rekordbox?"
 }

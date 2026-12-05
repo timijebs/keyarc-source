@@ -1,7 +1,7 @@
 {
   "header.language": "Språk",
   "header.support": "Bjud mig på kaffe",
-  "toast.capped": "Setlistan är begränsad till 500 låtar för prestandans skull. Välj mindre spellistor för att sekvensera specifika set.",
+  "toast.capped": "Setlistan är begränsad till 1000 låtar för prestandans skull. Välj mindre spellistor för att sekvensera specifika set.",
   "common.close": "Stäng",
   "common.gotIt": "Uppfattat",
   "onboarding.title": "Så exporterar du från Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Bygg ett annat set från samma beskrivning",
   "builder.understood": "Uppfattat:",
   "builder.minutes": "{count} min",
+  "builder.defaultMinutes": "upp till {count} min",
+  "builder.defaultMinutesHint": "Ingen längd angiven, så setet blir upp till 1 timme. Lägg till en, som \"90 min\", för att ändra det.",
   "builder.anyGenre": "valfri genre",
   "builder.role.warmup": "uppvärmning",
   "builder.role.build": "uppbyggnad",
@@ -137,7 +139,7 @@
   "picker.search": "Sök spellistor",
   "picker.add": "Lägg till i urvalet",
   "picker.hint": "Bocka i flera rutor för att kombinera spellistor.",
-  "deck.placeholder": "Valfritt: beskriv ett set (engelska funkar bäst), t.ex. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Valfritt: beskriv ett set (engelska funkar bäst), t.ex. deep house warm-up into peak-time techno",
   "deck.shortcut": "Tryck / för att skriva här",
   "deck.clear": "Rensa",
   "deck.sort": "Sortera spellista",
@@ -217,7 +219,7 @@
   "common.reportHint": "Öppnar ett offentligt ärende på GitHub. Beskriv vad som hände, men bifoga aldrig din collection.xml.",
   "picker.empty": "Tom",
   "table.skipToSave": "Hoppa till spara",
-  "deck.unclear": "Det förstod jag inte. Prova en längd, en genre eller ett BPM, som \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Det förstod jag inte. Prova en längd, en genre eller ett BPM, som \"house 122-126 bpm\".",
   "export.shortcut": "Kortkommando: Ctrl+S (⌘S på Mac)",
   "done.problem": "Fungerade det inte i Rekordbox?"
 }

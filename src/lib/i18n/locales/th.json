@@ -1,7 +1,7 @@
 {
   "header.language": "ภาษา",
   "header.support": "เลี้ยงกาแฟฉันสักแก้ว",
-  "toast.capped": "เซ็ตลิสต์จำกัดไว้ที่ 500 แทร็กเพื่อรักษาประสิทธิภาพ หากต้องการเรียงเซ็ตเฉพาะ ให้เลือกเพลย์ลิสต์ที่เล็กลง",
+  "toast.capped": "เซ็ตลิสต์จำกัดไว้ที่ 1000 แทร็กเพื่อรักษาประสิทธิภาพ หากต้องการเรียงเซ็ตเฉพาะ ให้เลือกเพลย์ลิสต์ที่เล็กลง",
   "common.close": "ปิด",
   "common.gotIt": "เข้าใจแล้ว",
   "onboarding.title": "วิธีส่งออกจาก Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "จัดเซ็ตใหม่จากคำขอเดิม",
   "builder.understood": "เข้าใจว่า:",
   "builder.minutes": "{count} นาที",
+  "builder.defaultMinutes": "สูงสุด {count} นาที",
+  "builder.defaultMinutesHint": "ไม่ได้ใส่ความยาว เซ็ตจึงยาวสูงสุด 1 ชั่วโมง ใส่ความยาว เช่น \"90 min\" เพื่อเปลี่ยน",
   "builder.anyGenre": "แนวใดก็ได้",
   "builder.role.warmup": "วอร์มอัป",
   "builder.role.build": "ไต่ระดับ",
@@ -137,7 +139,7 @@
   "picker.search": "ค้นหาเพลย์ลิสต์",
   "picker.add": "เพิ่มในรายการที่เลือก",
   "picker.hint": "ติ๊กหลายช่องเพื่อรวมเพลย์ลิสต์",
-  "deck.placeholder": "ไม่บังคับ: อธิบายเซ็ต (ภาษาอังกฤษได้ผลดีที่สุด) เช่น 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "ไม่บังคับ: อธิบายเซ็ต (ภาษาอังกฤษได้ผลดีที่สุด) เช่น deep house warm-up into peak-time techno",
   "deck.shortcut": "กด / เพื่อพิมพ์ที่นี่",
   "deck.clear": "ล้าง",
   "deck.sort": "เรียงเพลย์ลิสต์",
@@ -217,7 +219,7 @@
   "common.reportHint": "เปิด issue สาธารณะบน GitHub เล่าว่าเกิดอะไรขึ้น แต่ห้ามแนบไฟล์ collection.xml ของคุณเด็ดขาด",
   "picker.empty": "ว่าง",
   "table.skipToSave": "ข้ามไปที่บันทึก",
-  "deck.unclear": "ไม่เข้าใจคำสั่งนี้ ลองใส่ความยาว แนวเพลง หรือ BPM เช่น \"60 min house 122-126 bpm\"",
+  "deck.unclear": "ไม่เข้าใจคำสั่งนี้ ลองใส่ความยาว แนวเพลง หรือ BPM เช่น \"house 122-126 bpm\"",
   "export.shortcut": "ทางลัด: Ctrl+S (บน Mac ใช้ ⌘S)",
   "done.problem": "ใช้ใน Rekordbox ไม่ได้ใช่ไหม?"
 }

@@ -1,7 +1,7 @@
 {
   "header.language": "Язык",
   "header.support": "Угостить кофе",
-  "toast.capped": "Сет ограничен 500 треками ради производительности. Чтобы собрать конкретный сет, выберите плейлисты поменьше.",
+  "toast.capped": "Сет ограничен 1000 треками ради производительности. Чтобы собрать конкретный сет, выберите плейлисты поменьше.",
   "common.close": "Закрыть",
   "common.gotIt": "Понятно",
   "onboarding.title": "Как экспортировать из Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Собрать другой сет по тому же запросу",
   "builder.understood": "Понято:",
   "builder.minutes": "{count} мин",
+  "builder.defaultMinutes": "до {count} мин",
+  "builder.defaultMinutesHint": "Длина не указана, поэтому сет длится до 1 часа. Добавьте её, например \"90 min\", чтобы изменить.",
   "builder.anyGenre": "любой жанр",
   "builder.role.warmup": "разогрев",
   "builder.role.build": "подъём",
@@ -137,7 +139,7 @@
   "picker.search": "Поиск плейлистов",
   "picker.add": "Добавить к выбору",
   "picker.hint": "Отметьте несколько пунктов, чтобы объединить плейлисты.",
-  "deck.placeholder": "Необязательно: опишите сет (лучше по-английски), напр. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Необязательно: опишите сет (лучше по-английски), напр. deep house warm-up into peak-time techno",
   "deck.shortcut": "Нажмите /, чтобы ввести текст здесь",
   "deck.clear": "Очистить",
   "deck.sort": "Сортировать плейлист",
@@ -217,7 +219,7 @@
   "common.reportHint": "Откроет публичный issue на GitHub. Опишите, что произошло, но никогда не прикладывайте свой collection.xml.",
   "picker.empty": "Пусто",
   "table.skipToSave": "Перейти к сохранению",
-  "deck.unclear": "Не понял. Укажите длительность, жанр или BPM, например \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Не понял. Укажите длительность, жанр или BPM, например \"house 122-126 bpm\".",
   "export.shortcut": "Сочетание клавиш: Ctrl+S (⌘S на Mac)",
   "done.problem": "Не получилось в Rekordbox?"
 }

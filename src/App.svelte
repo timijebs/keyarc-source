@@ -23,7 +23,7 @@
   import './app.css';
   import type { Track, ParseResult, Playlist } from './lib/types';
   import { exportRekordboxXml } from './lib/exporter';
-  import { calculateEnergyCurve, type SortAlternatives } from './lib/sequencer';
+  import { calculateEnergyCurve, MAX_SET_TRACKS, type SortAlternatives } from './lib/sequencer';
   import { FEEDBACK_URL } from './lib/links';
   import { getTransitionInsight } from './lib/transitions';
   import { libraryGenres, playedSeconds, type SetPlan, type BuildResult } from './lib/setBuilder';
@@ -82,7 +82,7 @@
   $: allGenres = libraryGenres(allTracks);
   // Example prompts made from what's selected, so they fit the person's own music
   $: promptIdeas = suggestPrompts(sourceTracks, allGenres);
-  // A whole big library is too much to sort into one set (about a minute, then a 500-track list),
+  // A big selection is too much to sort into one set (slow, and past 1,000 tracks the list is cut),
   // so the main button builds a set there instead
   const BIG_LIBRARY = 1000;
   $: preferBuild = sourceTracks.length > BIG_LIBRARY;
@@ -427,7 +427,7 @@
   $: previewTracks = sequenceIds
     .map(id => trackById.get(id))
     .filter(Boolean)
-    .slice(0, 500) as Track[];
+    .slice(0, MAX_SET_TRACKS) as Track[];
 
   $: energyScores = previewTracks.length > 0 ? calculateEnergyCurve(previewTracks) : [];
 
@@ -462,7 +462,11 @@
   $: leftOut = (() => {
     if (lastBuildReq || sequenceIds.length === 0) return [] as Track[];
     const inSet = new Set(sequenceIds);
-    return sourceTracks.filter(t => !inSet.has(t.trackId));
+    const out = sourceTracks.filter(t => !inSet.has(t.trackId));
+    // Tracks with no key or BPM come first: they need analysing in Rekordbox, which the DJ
+    // can fix, and they'd otherwise hide past the first 200 shown.
+    const noData = (t: Track) => !t.camelotKey || !(t.bpm > 0);
+    return [...out.filter(noData), ...out.filter(t => !noData(t))];
   })();
   const LEFT_OUT_SHOWN = 200;
   let leftOutOpen = false;
@@ -476,12 +480,14 @@
     proposedSequences = [...proposedSequences];
   }
 
-  // One-click offers when Best matches left a lot out ("Keep 114 with Energy boost")
+  // One-click offers when Best matches left a lot out ("Keep 114 with Energy boost").
+  // Measured on the first (longest) setlist, so the banner says the same on every tab:
+  // Setlist 3 holding 15 tracks doesn't mean 721 tracks "didn't fit".
   $: offers = (() => {
     if (!alternatives || alternatives.reqId !== sortReqId || !lastSort || lastSort.key !== currentPresetKey) return null;
     if (lastBuildReq || sequenceIds.length === 0) return null;
     const total = sourceTracks.length;
-    const kept = sequenceIds.length;
+    const kept = proposedSequences[0]?.length ?? 0;
     if (total - kept <= total * 0.2) return null;
     const boost = alternatives.boost !== undefined && alternatives.boost >= kept + Math.max(3, total * 0.05) ? alternatives.boost : null;
     const every = alternatives.every.kept > kept ? alternatives.every : null;

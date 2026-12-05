@@ -1,7 +1,7 @@
 {
   "header.language": "Ngôn ngữ",
   "header.support": "Mời tôi một ly cà phê",
-  "toast.capped": "Setlist được giới hạn 500 bài để giữ hiệu năng. Để sắp xếp set cụ thể, hãy chọn playlist nhỏ hơn.",
+  "toast.capped": "Setlist được giới hạn 1000 bài để giữ hiệu năng. Để sắp xếp set cụ thể, hãy chọn playlist nhỏ hơn.",
   "common.close": "Đóng",
   "common.gotIt": "Đã hiểu",
   "onboarding.title": "Cách xuất từ Rekordbox",
@@ -91,6 +91,8 @@
   "builder.anotherHint": "Dựng set khác từ cùng yêu cầu",
   "builder.understood": "Đã hiểu:",
   "builder.minutes": "{count} phút",
+  "builder.defaultMinutes": "tối đa {count} phút",
+  "builder.defaultMinutesHint": "Chưa nhập thời lượng, nên set dài tối đa 1 giờ. Thêm thời lượng, như \"90 min\", để thay đổi.",
   "builder.anyGenre": "mọi thể loại",
   "builder.role.warmup": "khởi động",
   "builder.role.build": "tăng dần",
@@ -137,7 +139,7 @@
   "picker.search": "Tìm playlist",
   "picker.add": "Thêm vào lựa chọn",
   "picker.hint": "Đánh dấu nhiều ô để gộp playlist.",
-  "deck.placeholder": "Không bắt buộc: mô tả set (tiếng Anh hiệu quả nhất), vd. 90 min deep house warm-up into peak-time techno",
+  "deck.placeholder": "Không bắt buộc: mô tả set (tiếng Anh hiệu quả nhất), vd. deep house warm-up into peak-time techno",
   "deck.shortcut": "Nhấn / để gõ vào đây",
   "deck.clear": "Xóa",
   "deck.sort": "Sắp xếp playlist",
@@ -217,7 +219,7 @@
   "common.reportHint": "Mở một issue công khai trên GitHub. Hãy mô tả chuyện gì đã xảy ra, nhưng đừng bao giờ đính kèm collection.xml của bạn.",
   "picker.empty": "Trống",
   "table.skipToSave": "Chuyển đến lưu",
-  "deck.unclear": "Chưa hiểu ý bạn. Hãy thử độ dài, thể loại hoặc BPM, ví dụ \"60 min house 122-126 bpm\".",
+  "deck.unclear": "Chưa hiểu ý bạn. Hãy thử độ dài, thể loại hoặc BPM, ví dụ \"house 122-126 bpm\".",
   "export.shortcut": "Phím tắt: Ctrl+S (⌘S trên Mac)",
   "done.problem": "Không dùng được trong Rekordbox?"
 }
